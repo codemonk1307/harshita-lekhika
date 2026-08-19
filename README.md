@@ -1,128 +1,64 @@
-# Professional Author & Educator Portfolio Website
+# Harshita Mishra — Portfolio
 
-A premium, single-page portfolio website designed for a professional author, educator, and literary community leader. Built with modern web technologies and featuring world-class UI/UX design.
+A single-file portfolio site for an author, educator and literary community builder.
+No build step, no dependencies, no framework. Open `index.html` and it runs.
 
-## 🌟 Features
-
-### Core Functionality
-- **Responsive Design**: Flawlessly adapts to all screen sizes and devices
-- **Literary Quotes System**: Dynamic background quotes that float elegantly across the page
-- **Smooth Animations**: Professional scroll animations and micro-interactions
-- **Performance Optimized**: Fast loading with optimized assets and efficient code
-
-### Website Sections
-- **Hero Section**: Impactful landing with animated statistics
-- **About**: Professional biography and skills showcase
-- **Experience Timeline**: Interactive career journey visualization
-- **Portfolio**: Literary works and publications display
-- **Teaching Services**: Educational offerings and methodologies
-- **Testimonials**: Auto-scrolling client reviews
-- **Community Showcase**: Literary community platforms
-- **Social Integration**: Connected social media profiles
-- **Contact Form**: Validated contact system
-
-## 🛠️ Technologies Used
-
-- **HTML5**: Semantic markup structure
-- **CSS3**: Advanced styling with custom properties
-- **JavaScript**: Interactive functionality
-- **jQuery**: DOM manipulation and animations
-- **Font Awesome**: Professional icon library
-- **Google Fonts**: Premium typography
-
-## 🎨 Design Features
-
-### Color Palette
-- Warm, inviting earth tones
-- Rose gold and cream accents
-- Professional yet approachable aesthetic
-
-### Typography
-- Playfair Display for headings
-- Inter for body text
-- Crimson Text for literary quotes
-
-### Animations
-- Parallax scrolling effects
-- Counter animations for statistics
-- Hover effects on interactive elements
-- Loading screen with book animation
-- Floating literary quotes
-
-## 📱 Responsive Breakpoints
-
-- Desktop: 1200px+
-- Tablet: 768px - 1199px
-- Mobile: 320px - 767px
-
-## 🚀 Quick Start
-
-1. Clone or download the repository
-2. Open `index.html` in any modern web browser
-3. No build process or dependencies required
-
-## 📂 File Structure
+## Files
 
 ```
-project/
-│
-├── index.html          # Single-file website with embedded styles and scripts
-└── README.md          # Documentation
+index.html            # the entire site — markup, styles, scripts
+harshita-mishra.jpg   # profile photo (hero portrait + contact signature)
+README.md
 ```
 
-## ✨ Key Highlights
+## Running it
 
-- **Single File Architecture**: Everything contained in one HTML file for easy deployment
-- **No Dependencies**: Works offline without external libraries (CDN links optional)
-- **SEO Optimized**: Proper meta tags and semantic HTML
-- **Accessibility**: ARIA labels and semantic structure
-- **Performance**: Optimized animations and lazy loading concepts
+Open `index.html` in any modern browser. That is the whole setup.
 
-## 🔧 Customization
+To deploy, upload both `index.html` and `harshita-mishra.jpg` to any static host
+(GitHub Pages, Netlify, Vercel, or plain shared hosting). Keep them in the same
+folder — the image is referenced by a relative path.
 
-The website can be easily customized by modifying:
-- CSS variables in the `:root` selector for colors
-- Content sections in the HTML
-- JavaScript arrays for quotes and testimonials
-- Social media links and contact information
+## How it is built
 
-## 📈 Features Breakdown
+- **Design tokens.** Every colour, radius, font, spacing and timing value is a CSS
+  custom property on `:root`. Component styles never hardcode a value.
+- **Dual theme.** Light (warm ivory) is the default; dark is opt-in. The choice
+  persists in `localStorage` and is applied by an inline script in `<head>` before
+  first paint, so there is no flash of the wrong palette. `<meta name="theme-color">`
+  tracks the active theme.
+- **Mobile-first responsive.** Base styles target small screens; `min-width` media
+  queries add complexity upward. `clamp()` handles fluid type and spacing so few
+  breakpoints are needed. Verified with no horizontal scroll from 320px to 1920px.
+- **No dependencies.** Vanilla JS, no jQuery. Icons are an inline SVG sprite, so
+  there are zero icon requests. Google Fonts is the only external resource.
+- **Observer-driven.** `IntersectionObserver` powers scroll reveals, the scroll-spy
+  nav, the count-up statistics, the sticky-header state and the back-to-top button.
+  There are no layout-thrashing scroll handlers.
+- **Accessibility.** Skip link, visible focus rings, `aria-current` on the active nav
+  item, `aria-expanded` on the menu and timeline, labelled icon buttons, and a full
+  `prefers-reduced-motion` path that disables animation.
 
-### Interactive Elements
-- Mobile-responsive hamburger menu
-- Smooth scroll navigation
-- Scroll-to-top button
-- Form validation
-- Newsletter subscription
-- Social media hover effects
+## Sections
 
-### Professional Components
-- Achievement counters
-- Service cards with features
-- Timeline with milestones
-- Portfolio grid layout
-- Community statistics
-- Testimonial carousel
+Hero · About · Experience (expandable timeline) · Impact · Works · Teaching ·
+Voices (carousel) · Communities · Contact · Reading list · Footer
 
-## 🌐 Browser Compatibility
+## Forms
 
-- Chrome 90+
-- Firefox 88+
-- Safari 14+
-- Edge 90+
-- Opera 76+
+The site is fully static, so there is no server to post to. The contact form and the
+reading-list form validate input and then open the visitor's email client with the
+message pre-filled, addressed to `harshitam966@gmail.com`.
 
-## 📄 License
+To switch to a real backend later, replace the `mailto:` handoff in the contact and
+newsletter handlers near the bottom of `index.html` with a `fetch()` to an endpoint
+such as Formspree, Netlify Forms or Web3Forms.
 
-This is a custom-built portfolio website. All rights reserved.
+## Customising
 
-## 🤝 Credits
-
-- Icons: Font Awesome
-- Fonts: Google Fonts
-- Design: Custom implementation
-- Development: Modern web standards
-
----
-
-*A premium portfolio solution for authors, educators, and creative professionals.*
+- **Colours** — edit the `--accent`, `--bg` and text tokens in `:root` and
+  `[data-theme="dark"]`. Everything else follows automatically.
+- **Photo** — replace `harshita-mishra.jpg`. If the crop sits oddly, adjust
+  `object-position` on `.portrait__frame img`.
+- **Rotating hero roles** — edit the `list` array in the role rotator script.
+- **Content** — all copy lives in the markup; there are no content arrays to sync.

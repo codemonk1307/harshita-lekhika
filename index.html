@@ -1,2276 +1,2744 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Harshita Mishra - Author, Educator & Literary Influencer</title>
-    <meta name="description" content="Award-winning educator and digital content creator transforming education through innovative teaching and community leadership.">
-
-    <!-- jQuery -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --primary-color: #8B7355;
-            --secondary-color: #D4A574;
-            --accent-color: #E8C4A0;
-            --text-dark: #3A3A3A;
-            --text-light: #6B6B6B;
-            --bg-cream: #FAF7F2;
-            --bg-white: #FFFFFF;
-            --bg-light: #FFF8F0;
-            --gold: #D4AF37;
-            --rose-gold: #E8B4B8;
-            --soft-pink: #F5E6E8;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-cream);
-            color: var(--text-dark);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Literary Quotes Background */
-        .floating-quotes {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            pointer-events: none;
-            z-index: 1;
-            overflow: hidden;
-        }
-
-        .quote-particle {
-            position: absolute;
-            font-family: 'Crimson Text', serif;
-            font-style: italic;
-            color: rgba(139, 115, 85, 0.08);
-            white-space: nowrap;
-            animation: float-quote 30s infinite linear;
-            font-size: 14px;
-            user-select: none;
-        }
-
-        @keyframes float-quote {
-            0% {
-                transform: translateX(-100%) translateY(0) rotate(0deg);
-                opacity: 0;
-            }
-            10% {
-                opacity: 0.15;
-            }
-            90% {
-                opacity: 0.15;
-            }
-            100% {
-                transform: translateX(calc(100vw + 100%)) translateY(-30px) rotate(3deg);
-                opacity: 0;
-            }
-        }
-
-        /* Loading Screen */
-        .loader-wrapper {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, var(--bg-cream) 0%, var(--soft-pink) 100%);
-            z-index: 10000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.5s, visibility 0.5s;
-        }
-
-        .loader {
-            position: relative;
-            width: 100px;
-            height: 100px;
-        }
-
-        .loader-text {
-            font-family: 'Playfair Display', serif;
-            font-size: 24px;
-            color: var(--primary-color);
-            margin-top: 20px;
-            animation: pulse 1.5s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-
-        .book-loader {
-            width: 100px;
-            height: 100px;
-            position: relative;
-        }
-
-        .book-loader:before,
-        .book-loader:after {
-            content: '';
-            position: absolute;
-            width: 40px;
-            height: 50px;
-            background: var(--primary-color);
-            border-radius: 2px;
-            transform-origin: bottom;
-        }
-
-        .book-loader:before {
-            left: 10px;
-            animation: page-flip 1.5s infinite ease-in-out;
-        }
-
-        .book-loader:after {
-            right: 10px;
-            animation: page-flip 1.5s infinite ease-in-out 0.3s;
-        }
-
-        @keyframes page-flip {
-            0%, 100% { transform: rotateY(0deg); }
-            50% { transform: rotateY(-20deg); }
-        }
-
-        /* Navigation */
-        header {
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
-            transition: all 0.3s ease;
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 5%;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            text-decoration: none;
-            transition: transform 0.3s ease;
-        }
-
-        .logo:hover {
-            transform: scale(1.05);
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            color: var(--text-dark);
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .nav-links a:after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--gold);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover:after {
-            width: 100%;
-        }
-
-        .menu-toggle {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-            z-index: 1001;
-        }
-
-        .menu-toggle span {
-            width: 25px;
-            height: 3px;
-            background: var(--primary-color);
-            margin: 3px 0;
-            transition: 0.3s;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            background: linear-gradient(135deg, var(--bg-light) 0%, var(--soft-pink) 100%);
-            padding: 100px 5% 50px;
-        }
-
-        .hero-content {
-            max-width: 1200px;
-            width: 100%;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-            z-index: 2;
-            position: relative;
-        }
-
-        .hero-text {
-            animation: fadeInLeft 1s ease;
-        }
-
-        .hero-text h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 4rem;
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-            line-height: 1.2;
-        }
-
-        .subtitle {
-            font-size: 1.5rem;
-            color: var(--secondary-color);
-            margin-bottom: 1.5rem;
-            font-weight: 300;
-        }
-
-        .hero-description {
-            font-size: 1.1rem;
-            color: var(--text-light);
-            margin-bottom: 2rem;
-            line-height: 1.8;
-        }
-
-        .hero-stats {
-            display: flex;
-            gap: 3rem;
-            margin-bottom: 2rem;
-        }
-
-        .stat {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--gold);
-            display: block;
-        }
-
-        .stat-label {
-            font-size: 0.9rem;
-            color: var(--text-light);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .hero-image {
-            position: relative;
-            animation: fadeInRight 1s ease;
-        }
-
-        .hero-image-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: 500px;
-            margin: 0 auto;
-        }
-
-        .hero-image-bg {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, var(--rose-gold) 0%, var(--gold) 100%);
-            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-            animation: blob 8s ease-in-out infinite;
-            opacity: 0.3;
-        }
-
-        @keyframes blob {
-            0%, 100% { transform: rotate(0deg) scale(1); }
-            33% { transform: rotate(30deg) scale(1.05); }
-            66% { transform: rotate(-30deg) scale(0.95); }
-        }
-
-        .hero-avatar {
-            width: 100%;
-            height: 500px;
-            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
-            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-avatar i {
-            font-size: 150px;
-            color: var(--bg-white);
-        }
-
-        /* CTA Buttons */
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .btn {
-            padding: 1rem 2rem;
-            border: none;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(139, 115, 85, 0.3);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--primary-color);
-            border: 2px solid var(--primary-color);
-        }
-
-        .btn-secondary:hover {
-            background: var(--primary-color);
-            color: white;
-            transform: translateY(-3px);
-        }
-
-        /* Sections */
-        section {
-            padding: 80px 5%;
-            max-width: 1400px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 2;
-        }
-
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 3rem;
-            color: var(--primary-color);
-            text-align: center;
-            margin-bottom: 1rem;
-            position: relative;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            color: var(--text-light);
-            font-size: 1.1rem;
-            margin-bottom: 3rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        /* About Section */
-        .about {
-            background: var(--bg-white);
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .about-text {
-            padding: 2rem;
-        }
-
-        .about-text h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2rem;
-            color: var(--primary-color);
-            margin-bottom: 1.5rem;
-        }
-
-        .about-text p {
-            color: var(--text-light);
-            margin-bottom: 1.5rem;
-            line-height: 1.8;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .skill-item {
-            background: var(--bg-light);
-            padding: 1rem;
-            border-radius: 10px;
-            border-left: 3px solid var(--gold);
-        }
-
-        .skill-item h4 {
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
-        }
-
-        .skill-item p {
-            font-size: 0.9rem;
-            color: var(--text-light);
-        }
-
-        /* Experience Timeline */
-        .experience {
-            background: var(--bg-cream);
-        }
-
-        .timeline {
-            position: relative;
-            padding: 2rem 0;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 2px;
-            height: 100%;
-            background: var(--secondary-color);
-        }
-
-        .timeline-item {
-            position: relative;
-            padding: 2rem;
-            width: calc(50% - 2rem);
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            margin-bottom: 2rem;
-        }
-
-        .timeline-item:nth-child(odd) {
-            left: 0;
-        }
-
-        .timeline-item:nth-child(even) {
-            left: calc(50% + 2rem);
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            background: var(--gold);
-            border-radius: 50%;
-            top: 2rem;
-        }
-
-        .timeline-item:nth-child(odd)::before {
-            right: -3rem;
-        }
-
-        .timeline-item:nth-child(even)::before {
-            left: -3rem;
-        }
-
-        .timeline-date {
-            color: var(--secondary-color);
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .timeline-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
-        }
-
-        .timeline-company {
-            color: var(--text-light);
-            margin-bottom: 1rem;
-        }
-
-        .timeline-description {
-            color: var(--text-dark);
-            line-height: 1.6;
-        }
-
-        .timeline-description ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .timeline-description li {
-            padding-left: 1.5rem;
-            position: relative;
-            margin-bottom: 0.5rem;
-        }
-
-        .timeline-description li:before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: var(--gold);
-            font-weight: bold;
-        }
-
-        /* Achievements Section */
-        .achievements {
-            background: linear-gradient(135deg, var(--bg-light) 0%, var(--soft-pink) 50%, var(--bg-light) 100%);
-        }
-
-        .achievements-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .achievement-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 20px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .achievement-card:before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            background: linear-gradient(90deg, var(--gold) 0%, var(--rose-gold) 100%);
-        }
-
-        .achievement-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-        }
-
-        .achievement-icon {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 1rem;
-            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--gold) 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .achievement-icon i {
-            font-size: 2rem;
-            color: white;
-        }
-
-        .achievement-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
-        }
-
-        .achievement-label {
-            color: var(--text-light);
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* Portfolio/Works Section */
-        .portfolio {
-            background: var(--bg-white);
-        }
-
-        .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .portfolio-card {
-            background: var(--bg-light);
-            border-radius: 20px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .portfolio-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-        }
-
-        .portfolio-image {
-            height: 250px;
-            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .portfolio-image i {
-            font-size: 4rem;
-            color: white;
-        }
-
-        .portfolio-content {
-            padding: 1.5rem;
-        }
-
-        .portfolio-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.3rem;
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
-        }
-
-        .portfolio-category {
-            color: var(--secondary-color);
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-        }
-
-        .portfolio-description {
-            color: var(--text-light);
-            line-height: 1.6;
-        }
-
-        /* Teaching Section */
-        .teaching {
-            background: var(--bg-cream);
-        }
-
-        .teaching-services {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .service-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 20px;
-            text-align: center;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .service-card:hover {
-            transform: scale(1.05);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-        }
-
-        .service-icon {
-            width: 100px;
-            height: 100px;
-            margin: 0 auto 1.5rem;
-            background: linear-gradient(135deg, var(--rose-gold) 0%, var(--gold) 100%);
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.3s ease;
-        }
-
-        .service-card:hover .service-icon {
-            transform: rotate(10deg);
-        }
-
-        .service-icon i {
-            font-size: 3rem;
-            color: white;
-        }
-
-        .service-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-        }
-
-        .service-description {
-            color: var(--text-light);
-            line-height: 1.6;
-            margin-bottom: 1.5rem;
-        }
-
-        .service-features {
-            list-style: none;
-            padding: 0;
-        }
-
-        .service-features li {
-            color: var(--text-dark);
-            margin-bottom: 0.5rem;
-            padding-left: 1.5rem;
-            position: relative;
-        }
-
-        .service-features li:before {
-            content: '★';
-            position: absolute;
-            left: 0;
-            color: var(--gold);
-        }
-
-        /* Testimonials Section */
-        .testimonials {
-            background: linear-gradient(135deg, var(--bg-white) 0%, var(--bg-light) 100%);
-            padding: 80px 5%;
-        }
-
-        .testimonials-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .testimonial-carousel {
-            display: flex;
-            gap: 2rem;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            padding: 2rem 0;
-            scrollbar-width: thin;
-            scrollbar-color: var(--secondary-color) var(--bg-light);
-        }
-
-        .testimonial-carousel::-webkit-scrollbar {
-            height: 8px;
-        }
-
-        .testimonial-carousel::-webkit-scrollbar-track {
-            background: var(--bg-light);
-            border-radius: 10px;
-        }
-
-        .testimonial-carousel::-webkit-scrollbar-thumb {
-            background: var(--secondary-color);
-            border-radius: 10px;
-        }
-
-        .testimonial-card {
-            min-width: 350px;
-            background: white;
-            padding: 2rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            scroll-snap-align: start;
-            transition: transform 0.3s ease;
-        }
-
-        .testimonial-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .testimonial-stars {
-            color: var(--gold);
-            margin-bottom: 1rem;
-        }
-
-        .testimonial-text {
-            font-family: 'Crimson Text', serif;
-            font-style: italic;
-            font-size: 1.1rem;
-            color: var(--text-dark);
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
-        }
-
-        .testimonial-author {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .testimonial-avatar {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .testimonial-avatar i {
-            color: white;
-            font-size: 1.5rem;
-        }
-
-        .testimonial-info {
-            flex: 1;
-        }
-
-        .testimonial-name {
-            font-weight: 600;
-            color: var(--primary-color);
-        }
-
-        .testimonial-role {
-            font-size: 0.9rem;
-            color: var(--text-light);
-        }
-
-        /* Community Section */
-        .community {
-            background: var(--bg-cream);
-            padding: 80px 5%;
-        }
-
-        .community-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 3rem;
-            margin-top: 3rem;
-        }
-
-        .community-card {
-            background: white;
-            padding: 3rem;
-            border-radius: 30px;
-            text-align: center;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .community-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, var(--rose-gold) 0%, transparent 70%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .community-card:hover::before {
-            opacity: 0.1;
-        }
-
-        .community-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
-        }
-
-        .community-logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-        }
-
-        .community-members {
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--gold);
-            margin-bottom: 0.5rem;
-        }
-
-        .community-label {
-            color: var(--text-light);
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 1.5rem;
-        }
-
-        .community-description {
-            color: var(--text-dark);
-            line-height: 1.6;
-            margin-bottom: 2rem;
-        }
-
-        .community-features {
-            list-style: none;
-            padding: 0;
-            margin-bottom: 2rem;
-        }
-
-        .community-features li {
-            color: var(--text-dark);
-            margin-bottom: 0.5rem;
-            padding-left: 1.5rem;
-            position: relative;
-            text-align: left;
-        }
-
-        .community-features li:before {
-            content: '📚';
-            position: absolute;
-            left: 0;
-        }
-
-        /* Social Media Section */
-        .social-media {
-            background: linear-gradient(135deg, var(--bg-light) 0%, var(--soft-pink) 100%);
-            padding: 80px 5%;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-top: 3rem;
-            flex-wrap: wrap;
-        }
-
-        .social-link {
-            width: 150px;
-            height: 150px;
-            background: white;
-            border-radius: 30px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            color: var(--text-dark);
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .social-link::before {
-            content: '';
-            position: absolute;
-            top: -100%;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--gold) 100%);
-            transition: top 0.3s ease;
-        }
-
-        .social-link:hover::before {
-            top: 0;
-        }
-
-        .social-link:hover {
-            transform: translateY(-10px) scale(1.05);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-        }
-
-        .social-link i,
-        .social-link span {
-            position: relative;
-            z-index: 1;
-            transition: color 0.3s ease;
-        }
-
-        .social-link:hover i,
-        .social-link:hover span {
-            color: white;
-        }
-
-        .social-link i {
-            font-size: 3rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .social-link span {
-            font-weight: 600;
-        }
-
-        /* Contact Section */
-        .contact {
-            background: var(--bg-white);
-            padding: 80px 5%;
-        }
-
-        .contact-content {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-        }
-
-        .contact-info {
-            padding: 2rem;
-        }
-
-        .contact-info h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2rem;
-            color: var(--primary-color);
-            margin-bottom: 1.5rem;
-        }
-
-        .contact-info p {
-            color: var(--text-light);
-            line-height: 1.8;
-            margin-bottom: 2rem;
-        }
-
-        .contact-details {
-            list-style: none;
-            padding: 0;
-        }
-
-        .contact-details li {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-            color: var(--text-dark);
-        }
-
-        .contact-details i {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--gold) 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-        }
-
-        .contact-form {
-            background: var(--bg-light);
-            padding: 2rem;
-            border-radius: 20px;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            color: var(--primary-color);
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 1rem;
-            border: 2px solid transparent;
-            border-radius: 10px;
-            background: white;
-            color: var(--text-dark);
-            transition: all 0.3s ease;
-            font-family: 'Inter', sans-serif;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--secondary-color);
-            box-shadow: 0 0 0 3px rgba(212, 165, 116, 0.1);
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 120px;
-        }
-
-        .form-submit {
-            width: 100%;
-            padding: 1rem;
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .form-submit:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(139, 115, 85, 0.3);
-        }
-
-        /* Newsletter Section */
-        .newsletter {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            padding: 60px 5%;
-            margin: 80px 0;
-            border-radius: 50px;
-            max-width: 1000px;
-            margin-left: auto;
-            margin-right: auto;
-            color: white;
-            text-align: center;
-        }
-
-        .newsletter h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .newsletter p {
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-        }
-
-        .newsletter-form {
-            display: flex;
-            gap: 1rem;
-            max-width: 500px;
-            margin: 0 auto;
-        }
-
-        .newsletter-form input {
-            flex: 1;
-            padding: 1rem;
-            border: 2px solid white;
-            border-radius: 50px;
-            background: transparent;
-            color: white;
-            font-size: 1rem;
-        }
-
-        .newsletter-form input::placeholder {
-            color: rgba(255,255,255,0.7);
-        }
-
-        .newsletter-form input:focus {
-            outline: none;
-            background: rgba(255,255,255,0.1);
-        }
-
-        .newsletter-form button {
-            padding: 1rem 2rem;
-            background: white;
-            color: var(--primary-color);
-            border: none;
-            border-radius: 50px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .newsletter-form button:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--text-dark);
-            color: white;
-            padding: 40px 5%;
-            text-align: center;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: white;
-            text-decoration: none;
-            opacity: 0.8;
-            transition: opacity 0.3s ease;
-        }
-
-        .footer-links a:hover {
-            opacity: 1;
-        }
-
-        .footer-social {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-social a {
-            width: 40px;
-            height: 40px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .footer-social a:hover {
-            background: var(--gold);
-            transform: translateY(-3px);
-        }
-
-        .copyright {
-            opacity: 0.7;
-            font-size: 0.9rem;
-        }
-
-        /* Scroll to Top Button */
-        .scroll-top {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            cursor: pointer;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            z-index: 1000;
-        }
-
-        .scroll-top.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .scroll-top:hover {
-            transform: scale(1.1);
-        }
-
-        /* Animations */
-        @keyframes fadeInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes fadeInRight {
-            from {
-                opacity: 0;
-                transform: translateX(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .animate-on-scroll {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 0.6s ease;
-        }
-
-        .animate-on-scroll.animated {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Responsive Design */
-        @media (max-width: 1200px) {
-            .achievements-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .portfolio-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .menu-toggle {
-                display: flex;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 300px;
-                height: 100vh;
-                background: white;
-                flex-direction: column;
-                padding: 100px 2rem;
-                transition: right 0.3s ease;
-                box-shadow: -5px 0 20px rgba(0,0,0,0.1);
-            }
-
-            .nav-links.active {
-                right: 0;
-            }
-
-            .hero-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .hero-text h1 {
-                font-size: 3rem;
-            }
-
-            .hero-stats {
-                justify-content: center;
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-            }
-
-            .timeline::before {
-                left: 20px;
-            }
-
-            .timeline-item {
-                width: calc(100% - 60px);
-                left: 60px !important;
-            }
-
-            .timeline-item::before {
-                left: -40px !important;
-            }
-
-            .achievements-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .portfolio-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .teaching-services {
-                grid-template-columns: 1fr;
-            }
-
-            .community-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-content {
-                grid-template-columns: 1fr;
-            }
-
-            .newsletter-form {
-                flex-direction: column;
-            }
-
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero-text h1 {
-                font-size: 2rem;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .stat-number {
-                font-size: 2rem;
-            }
-
-            .testimonial-card {
-                min-width: 280px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harshita Mishra — Author, Educator &amp; Literary Community Builder</title>
+<meta name="description" content="Harshita Mishra is an educator, writer and community builder from New Delhi. 1000+ students taught, 5000+ writers gathered across the Tengoku and Tweaked_Tales literary communities.">
+<meta name="author" content="Harshita Mishra">
+<meta name="theme-color" content="#FBF7F1">
+
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Harshita Mishra — Author, Educator &amp; Literary Community Builder">
+<meta property="og:description" content="Educator, writer and community builder. 1000+ students taught, 5000+ writers gathered.">
+<meta property="og:image" content="harshita-mishra.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23B0542F'/><text x='50' y='73' font-size='62' font-family='Georgia,serif' font-weight='700' fill='%23FBF7F1' text-anchor='middle'>H</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,600;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<script>
+  /* Set the theme before first paint so there is no flash of the wrong palette. */
+  (function () {
+    try {
+      var saved = localStorage.getItem('hm-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  })();
+</script>
+
+<style>
+/* ============================================================
+   1. DESIGN TOKENS
+   ============================================================ */
+:root {
+  /* Warm ivory / terracotta — light is the default theme */
+  --bg:            #FBF7F1;
+  --bg-soft:       #F4EDE3;
+  --surface:       rgba(58, 42, 26, .035);
+  --surface-hover: rgba(58, 42, 26, .065);
+  --surface-solid: #FFFDFA;
+  --line:          rgba(58, 42, 26, .11);
+  --line-strong:   rgba(58, 42, 26, .22);
+
+  --text:   #2B2118;
+  --text-2: #5C4E40;
+  --text-3: #6E5F4E;
+
+  --accent:          #B0542F;
+  --accent-soft:     rgba(176, 84, 47, .10);
+  --accent-line:     rgba(176, 84, 47, .30);
+  --accent-contrast: #FFFFFF;
+
+  --shadow-sm: 0 2px 8px -4px rgba(43, 33, 24, .30);
+  --shadow-md: 0 18px 40px -26px rgba(43, 33, 24, .45);
+  --shadow-lg: 0 32px 70px -36px rgba(43, 33, 24, .55);
+
+  --font-sans:    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-quote:   'Crimson Text', Georgia, serif;
+
+  --maxw:     1180px;
+  --gutter:   clamp(18px, 5vw, 40px);
+  --header-h: 62px;
+
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 34px;
+
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+[data-theme="dark"] {
+  --bg:            #12100E;
+  --bg-soft:       #191614;
+  --surface:       rgba(255, 255, 255, .045);
+  --surface-hover: rgba(255, 255, 255, .08);
+  --surface-solid: #1B1815;
+  --line:          rgba(255, 255, 255, .10);
+  --line-strong:   rgba(255, 255, 255, .21);
+
+  --text:   #F2EBE2;
+  --text-2: #B9AC9E;
+  --text-3: #968A7C;
+
+  --accent:          #E08A5B;
+  --accent-soft:     rgba(224, 138, 91, .12);
+  --accent-line:     rgba(224, 138, 91, .32);
+  --accent-contrast: #17120E;
+
+  --shadow-sm: 0 2px 8px -4px rgba(0, 0, 0, .6);
+  --shadow-md: 0 18px 40px -26px rgba(0, 0, 0, .8);
+  --shadow-lg: 0 32px 70px -36px rgba(0, 0, 0, .9);
+}
+
+@media (min-width: 768px) {
+  :root { --header-h: 74px; }
+}
+
+/* ============================================================
+   2. RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+* { margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: -.011em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .4s var(--ease), color .4s var(--ease);
+}
+
+/* Ambient warmth — two fixed radial washes, barely there. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1100px 620px at 88% -8%, var(--accent-soft), transparent 62%),
+    radial-gradient(900px 560px at -6% 104%, rgba(140, 118, 90, .10), transparent 60%);
+}
+
+img, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+
+a { color: inherit; text-decoration: none; }
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button { background: none; border: none; cursor: pointer; }
+
+ul, ol { list-style: none; }
+
+::selection { background: var(--accent); color: var(--accent-contrast); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: var(--bg-soft); }
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border: 3px solid var(--bg-soft);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+.skip-link {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  translate: -50% -300%;
+  z-index: 2000;
+  padding: 10px 18px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 14px;
+  font-weight: 600;
+  transition: translate .25s var(--ease);
+}
+.skip-link:focus-visible { translate: -50% 0; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon--solid { fill: currentColor; stroke: none; }
+
+/* ============================================================
+   3. LAYOUT PRIMITIVES
+   ============================================================ */
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(64px, 9vw, 118px);
+  scroll-margin-top: calc(var(--header-h) + 14px);
+}
+
+.section--tinted { background: var(--bg-soft); }
+.section--ruled  { border-top: 1px solid var(--line); }
+
+/* Section header: eyebrow + title + subtitle. Identical in every section. */
+.section-head {
+  max-width: 62ch;
+  margin-bottom: clamp(32px, 4.5vw, 56px);
+}
+
+.section-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+  opacity: .55;
+}
+.section-head--center .eyebrow::after {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+  opacity: .55;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 1.15rem + 2.7vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.section-sub {
+  margin-top: 14px;
+  max-width: 58ch;
+  color: var(--text-2);
+  font-size: clamp(.98rem, .94rem + .18vw, 1.08rem);
+  text-wrap: pretty;
+}
+.section-head--center .section-sub { margin-inline: auto; }
+
+/* ============================================================
+   4. BUTTONS & CHIPS
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 11px 22px;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  font-size: .94rem;
+  font-weight: 600;
+  letter-spacing: -.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .25s var(--ease), border-color .25s var(--ease),
+              color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.btn .icon { font-size: 1.05em; }
+
+.btn--primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.btn--soft {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-2px); }
+  .btn--primary:hover { box-shadow: var(--shadow-md); filter: brightness(1.06); }
+  .btn--ghost:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .btn--soft:hover { background: var(--accent); color: var(--accent-contrast); border-color: var(--accent); }
+}
+.btn:active { transform: translateY(0); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: .82rem;
+  font-weight: 500;
+  transition: border-color .25s var(--ease), color .25s var(--ease), background-color .25s var(--ease);
+}
+.chip::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+@media (hover: hover) {
+  .chip:hover { border-color: var(--accent-line); color: var(--text); background: var(--surface-hover); }
+}
+
+.tag {
+  display: inline-block;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text-3);
+  font-size: .74rem;
+  font-weight: 500;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+/* Universal card treatment — used by skills, works, services, awards, timeline. */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 2.6vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  transition: background-color .3s var(--ease), border-color .3s var(--ease),
+              transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+@media (hover: hover) {
+  .card:hover {
+    background: var(--surface-hover);
+    border-color: var(--line-strong);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.card__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 18px;
+  border: 1px solid var(--accent-line);
+  border-radius: 13px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.03rem + .3vw, 1.28rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+
+.card__text {
+  margin-top: 9px;
+  color: var(--text-2);
+  font-size: .93rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+/* ============================================================
+   5. HEADER / NAVIGATION
+   ============================================================ */
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 900;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom: 1px solid transparent;
+  transition: background-color .3s var(--ease), border-color .3s var(--ease);
+}
+.header[data-scrolled="true"] {
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  border-bottom-color: var(--line);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: var(--header-h);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-right: auto;
+  min-width: 0;
+}
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 11px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  padding-bottom: 2px;
+}
+.brand__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.02rem, .95rem + .35vw, 1.22rem);
+  font-weight: 600;
+  letter-spacing: -.018em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav {
+  display: none;
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 28px);
+}
+.nav__link {
+  position: relative;
+  padding-block: 6px;
+  color: var(--text-2);
+  font-size: .9rem;
+  font-weight: 500;
+  transition: color .25s var(--ease);
+}
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--accent);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale .28s var(--ease);
+}
+.nav__link:hover { color: var(--text); }
+.nav__link[aria-current="true"] { color: var(--accent); }
+.nav__link[aria-current="true"]::after { scale: 1 1; }
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 18px;
+  transition: background-color .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease);
+}
+@media (hover: hover) {
+  .icon-btn:hover { background: var(--surface-hover); border-color: var(--line-strong); color: var(--accent); }
+}
+
+.header__cta { display: none; }
+
+[data-theme="light"] .icon-sun,
+[data-theme="dark"]  .icon-moon { display: none; }
+
+/* Hamburger */
+.nav-toggle__bars {
+  position: relative;
+  width: 17px;
+  height: 12px;
+}
+.nav-toggle__bars span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.8px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform .3s var(--ease), opacity .2s var(--ease), top .3s var(--ease);
+}
+.nav-toggle__bars span:nth-child(1) { top: 0; }
+.nav-toggle__bars span:nth-child(2) { top: 5.1px; }
+.nav-toggle__bars span:nth-child(3) { top: 10.2px; }
+[data-open="true"] .nav-toggle__bars span:nth-child(1) { top: 5.1px; transform: rotate(45deg); }
+[data-open="true"] .nav-toggle__bars span:nth-child(2) { opacity: 0; }
+[data-open="true"] .nav-toggle__bars span:nth-child(3) { top: 5.1px; transform: rotate(-45deg); }
+
+/* Mobile menu panel */
+.menu {
+  position: fixed;
+  inset: var(--header-h) 0 auto;
+  z-index: 899;
+  max-height: calc(100dvh - var(--header-h));
+  overflow-y: auto;
+  padding: 10px var(--gutter) calc(22px + env(safe-area-inset-bottom));
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 -10px;
+  transition: opacity .28s var(--ease), translate .28s var(--ease), visibility .28s;
+}
+.menu[data-menu="open"] { opacity: 1; visibility: visible; translate: 0 0; }
+
+.menu__link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-size: 1.02rem;
+  font-weight: 500;
+}
+.menu__link:last-of-type { border-bottom: none; }
+.menu__index {
+  color: var(--accent);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  font-variant-numeric: tabular-nums;
+}
+.menu__link[aria-current="true"] { color: var(--accent); }
+.menu .btn { width: 100%; margin-top: 14px; }
+
+/* ============================================================
+   6. HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  z-index: 1;
+  padding-top: calc(var(--header-h) + clamp(28px, 6vw, 68px));
+  padding-bottom: clamp(56px, 8vw, 100px);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(36px, 5vw, 60px);
+  align-items: center;
+}
+
+.hero__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 15px 7px 12px;
+  border: 1px solid var(--accent-line);
+  border-radius: 99px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.hero__dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse-dot 2.4s var(--ease) infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1;  box-shadow: 0 0 0 0 var(--accent-line); }
+  50%      { opacity: .6; box-shadow: 0 0 0 5px transparent; }
+}
+
+.hero__title {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.35rem + 5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.hero__roles {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  font-size: clamp(1.05rem, .96rem + .5vw, 1.35rem);
+  color: var(--text-2);
+}
+.hero__roles-label { color: var(--text-3); font-size: .9em; }
+.role-rotator {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent);
+  transition: opacity .32s var(--ease), translate .32s var(--ease);
+}
+.role-rotator[data-out="true"] { opacity: 0; translate: 0 -8px; }
+
+.hero__lede {
+  margin-top: 20px;
+  max-width: 54ch;
+  color: var(--text-2);
+  font-size: clamp(1rem, .96rem + .22vw, 1.1rem);
+  line-height: 1.72;
+  text-wrap: pretty;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+.hero__actions .btn { flex: 1 1 auto; }
+
+.hero__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 22px);
+  margin-top: clamp(34px, 4.5vw, 50px);
+  padding-top: clamp(26px, 3.5vw, 34px);
+  border-top: 1px solid var(--line);
+}
+.stat__num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.1rem + 2.1vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.03em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.stat__label {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-3);
+  font-size: clamp(.66rem, .6rem + .22vw, .74rem);
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* Portrait */
+.hero__portrait {
+  position: relative;
+  width: min(100%, 420px);
+  margin-inline: auto;
+}
+.portrait__frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  aspect-ratio: 4 / 5;
+  box-shadow: var(--shadow-lg);
+}
+.portrait__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  filter: saturate(1.02) contrast(1.02);
+  transition: transform .8s var(--ease), filter .5s var(--ease);
+}
+@media (hover: hover) {
+  .hero__portrait:hover .portrait__frame img { transform: scale(1.04); }
+}
+/* Warm wash so the photo settles into the page instead of sitting on top of it. */
+.portrait__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 46%, color-mix(in srgb, var(--bg) 78%, transparent) 100%);
+}
+.portrait__glow {
+  position: absolute;
+  inset: -8% -4% 4%;
+  z-index: -1;
+  border-radius: 46% 54% 52% 48% / 42% 40% 60% 58%;
+  background: linear-gradient(140deg, var(--accent), rgba(160, 130, 95, .7));
+  opacity: .22;
+  filter: blur(6px);
+  animation: drift 14s ease-in-out infinite;
+}
+@keyframes drift {
+  0%, 100% { rotate: 0deg;  scale: 1; }
+  50%      { rotate: 7deg;  scale: 1.04; }
+}
+
+.portrait__badge {
+  position: absolute;
+  right: clamp(-6px, -1vw, 0px);
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 17px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--surface-solid) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-md);
+}
+.portrait__badge .icon { font-size: 19px; color: var(--accent); }
+.portrait__badge b {
+  display: block;
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.portrait__badge span {
+  display: block;
+  color: var(--text-3);
+  font-size: .72rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   7. ABOUT
+   ============================================================ */
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 56px);
+  align-items: start;
+}
+
+.about__prose p {
+  color: var(--text-2);
+  font-size: clamp(1rem, .97rem + .16vw, 1.06rem);
+  line-height: 1.78;
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+.about__prose p + p { margin-top: 18px; }
+.about__prose strong { color: var(--text); font-weight: 600; }
+
+.pullquote {
+  margin-top: 30px;
+  padding: 24px 26px;
+  border-left: 2px solid var(--accent);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  background: var(--accent-soft);
+  font-family: var(--font-quote);
+  font-style: italic;
+  font-size: clamp(1.08rem, 1rem + .45vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--text);
+}
+.pullquote cite {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.about__aside {
+  display: grid;
+  gap: 14px;
+}
+.about__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 26px;
+}
+
+/* ============================================================
+   8. GRIDS
+   ============================================================ */
+.grid { display: grid; gap: clamp(14px, 2vw, 22px); }
+.grid--1 { grid-template-columns: minmax(0, 1fr); }
+
+/* ============================================================
+   9. EXPERIENCE TIMELINE
+   ============================================================ */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: clamp(16px, 2.4vw, 26px);
+}
+/* Trunk line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 6px;
+  bottom: 6px;
+  width: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--line) 82%, transparent);
+}
+
+.tl-item { position: relative; padding-left: 38px; }
+/* Node */
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 26px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  background: var(--line-strong);
+  transition: background-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+.tl-item--current::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.tl-card {
+  width: 100%;
+  text-align: left;
+  padding: clamp(18px, 2.4vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  cursor: pointer;
+  transition: background-color .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+@media (hover: hover) {
+  .tl-card:hover { background: var(--surface-hover); border-color: var(--line-strong); }
+}
+.tl-item.is-active .tl-card {
+  border-color: var(--accent-line);
+  box-shadow: var(--shadow-md);
+}
+
+.tl-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+.tl-date {
+  color: var(--accent);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.tl-badge {
+  padding: 3px 9px;
+  border: 1px solid var(--accent-line);
+  border-radius: 99px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: .65rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.tl-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.tl-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 1.03rem + .35vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.018em;
+}
+.tl-org {
+  margin-top: 5px;
+  color: var(--text-2);
+  font-size: .92rem;
+}
+.tl-chevron {
+  flex: none;
+  margin-top: 4px;
+  font-size: 18px;
+  color: var(--text-3);
+  transition: rotate .35s var(--ease), color .3s var(--ease);
+}
+.tl-item.is-active .tl-chevron { rotate: 180deg; color: var(--accent); }
+
+.tl-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .45s var(--ease);
+}
+.tl-item.is-active .tl-body { grid-template-rows: 1fr; }
+.tl-body > div { overflow: hidden; }
+
+.tl-list { padding-top: 16px; display: grid; gap: 10px; }
+.tl-list li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--text-2);
+  font-size: .92rem;
+  line-height: 1.62;
+}
+.tl-list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: .62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: .65;
+}
+
+/* ============================================================
+   10. WORKS / SERVICES / AWARDS
+   ============================================================ */
+.work-card__index {
+  font-family: var(--font-display);
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: .06em;
+}
+.work-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 18px;
+}
+
+.feature-list {
+  display: grid;
+  gap: 9px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.feature-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--text-2);
+  font-size: .89rem;
+  line-height: 1.55;
+}
+.feature-list .icon {
+  margin-top: .28em;
+  font-size: 15px;
+  color: var(--accent);
+  stroke-width: 2.2;
+}
+
+.award-card { align-items: flex-start; text-align: left; }
+.award-card .stat__num { margin-bottom: 6px; }
+
+/* ============================================================
+   11. TESTIMONIALS CAROUSEL
+   ============================================================ */
+.carousel {
+  display: flex;
+  gap: clamp(14px, 2vw, 20px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* Full-bleed edges on mobile without breaking container alignment */
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  padding-block: 6px 20px;
+  overscroll-behavior-x: contain;
+}
+.carousel::-webkit-scrollbar { display: none; }
+
+.quote-card {
+  flex: 0 0 min(88%, 420px);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 2.6vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+.quote-card__stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 15px;
+  color: var(--accent);
+  font-size: 15px;
+}
+.quote-card__text {
+  flex: 1;
+  font-family: var(--font-quote);
+  font-size: clamp(1.02rem, .97rem + .25vw, 1.14rem);
+  line-height: 1.6;
+  color: var(--text);
+  text-wrap: pretty;
+}
+.quote-card__author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.quote-card__avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.quote-card__name { display: block; font-size: .92rem; font-weight: 600; line-height: 1.3; }
+.quote-card__role {
+  display: block;
+  color: var(--text-3);
+  font-size: .72rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.carousel-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+.carousel-dots {
+  display: flex;
+  gap: 7px;
+  margin-right: auto;
+}
+.carousel-dots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border-radius: 99px;
+  background: var(--line-strong);
+  transition: width .3s var(--ease), background-color .3s var(--ease);
+}
+.carousel-dots button[aria-current="true"] { width: 22px; background: var(--accent); }
+.carousel-ctrls { display: none; gap: 8px; }
+
+/* ============================================================
+   12. COMMUNITIES
+   ============================================================ */
+.community-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  transition: border-color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.community-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent 70%);
+}
+@media (hover: hover) {
+  .community-card:hover { border-color: var(--accent-line); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+}
+.community-card__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 1.95rem);
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+.community-card__count {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 12px;
+}
+.community-card__count b {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 1.9rem);
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1;
+}
+.community-card__count span {
+  color: var(--text-3);
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.community-card .btn { margin-top: 22px; width: 100%; }
+
+/* ============================================================
+   13. SOCIAL LINK ROWS
+   ============================================================ */
+.link-rows {
+  display: grid;
+  gap: 1px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--line);
+  overflow: hidden;
+}
+.link-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--bg);
+  transition: background-color .25s var(--ease);
+}
+.link-row .icon:first-child { font-size: 19px; color: var(--accent); }
+.link-row__name { font-size: .95rem; font-weight: 500; }
+.link-row__handle {
+  margin-left: auto;
+  color: var(--text-3);
+  font-size: .82rem;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.link-row__arrow {
+  flex: none;
+  font-size: 15px;
+  color: var(--text-3);
+  transition: transform .25s var(--ease), color .25s var(--ease);
+}
+@media (hover: hover) {
+  .link-row:hover { background: var(--surface-hover); }
+  .link-row:hover .link-row__arrow { transform: translate(2px, -2px); color: var(--accent); }
+}
+
+/* ============================================================
+   14. CONTACT & FORMS
+   ============================================================ */
+.contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(30px, 4vw, 52px);
+  align-items: start;
+}
+
+.contact__details { display: grid; gap: 14px; margin-top: 26px; }
+.contact__details li {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  color: var(--text-2);
+  font-size: .95rem;
+}
+.contact__details .icon { margin-top: .25em; font-size: 17px; color: var(--accent); }
+.contact__details a:hover { color: var(--accent); }
+
+.signature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 32px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.signature img {
+  width: 54px;
+  height: 54px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border: 1px solid var(--line);
+}
+.signature b { display: block; font-size: .95rem; font-weight: 600; }
+.signature span { display: block; color: var(--text-3); font-size: .82rem; }
+
+.form {
+  padding: clamp(22px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.field { margin-bottom: 16px; }
+.field label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  font-size: .95rem;
+  transition: border-color .25s var(--ease), box-shadow .25s var(--ease);
+}
+.field textarea { min-height: 128px; resize: vertical; }
+.field input::placeholder,
+.field textarea::placeholder { color: var(--text-3); opacity: .7; }
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.field[data-invalid="true"] input,
+.field[data-invalid="true"] textarea { border-color: #C0392B; }
+.field__error {
+  display: none;
+  margin-top: 6px;
+  color: #C0392B;
+  font-size: .78rem;
+}
+.field[data-invalid="true"] .field__error { display: block; }
+.form .btn { width: 100%; margin-top: 6px; }
+.form__note {
+  margin-top: 14px;
+  color: var(--text-3);
+  font-size: .8rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.form__status {
+  margin-top: 14px;
+  padding: 12px 15px;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: .87rem;
+  text-align: center;
+}
+.form__status:empty { display: none; }
+
+.newsletter {
+  display: grid;
+  gap: 18px;
+  padding: clamp(26px, 3.6vw, 44px);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--r-lg);
+  background: var(--accent-soft);
+  text-align: center;
+}
+.newsletter h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.15rem + .9vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: -.022em;
+}
+.newsletter p { color: var(--text-2); font-size: .95rem; max-width: 46ch; margin-inline: auto; }
+.newsletter form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: min(100%, 480px);
+  margin-inline: auto;
+}
+.newsletter input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 13px 18px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--bg);
+  font-size: .93rem;
+}
+.newsletter input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.newsletter .btn { flex: 0 0 auto; }
+
+/* ============================================================
+   15. FOOTER
+   ============================================================ */
+.footer {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(56px, 8vw, 100px);
+  padding-block: clamp(40px, 5vw, 60px);
+  border-top: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+  text-align: center;
+}
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+}
+.footer__links a { color: var(--text-2); font-size: .9rem; }
+.footer__links a:hover { color: var(--accent); }
+.footer__social { display: flex; gap: 10px; }
+.footer__social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  color: var(--text-2);
+  font-size: 17px;
+  transition: color .25s var(--ease), border-color .25s var(--ease),
+              background .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+
+/* Official brand colours on hover.
+   These are deliberately hard-coded rather than tokenised — a brand colour is a
+   fixed property of the brand, so it must NOT shift when the theme changes. The
+   glyph is forced to white so contrast holds against every fill below. */
+@media (hover: hover) {
+  .footer__social a:hover {
+    color: #fff;
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .footer__social a[data-brand="instagram"]:hover {
+    background: radial-gradient(circle at 28% 108%,
+      #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%);
+  }
+  .footer__social a[data-brand="youtube"]:hover  { background: #FF0000; }
+  .footer__social a[data-brand="linkedin"]:hover { background: #0A66C2; }
+  .footer__social a[data-brand="x"]:hover        { background: #000000; }
+  .footer__social a[data-brand="email"]:hover    { background: #EA4335; }
+
+  /* X's tile is near-black, which all but disappears on the dark background.
+     A hairline ring separates it without altering the brand colour itself. */
+  [data-theme="dark"] .footer__social a[data-brand="x"]:hover {
+    box-shadow: var(--shadow-md), inset 0 0 0 1px rgba(255, 255, 255, .3);
+  }
+}
+.footer__copy { color: var(--text-3); font-size: .82rem; line-height: 1.6; }
+
+.scroll-top {
+  position: fixed;
+  right: clamp(14px, 3vw, 26px);
+  bottom: calc(clamp(14px, 3vw, 26px) + env(safe-area-inset-bottom));
+  z-index: 880;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border: none;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 12px;
+  transition: opacity .3s var(--ease), translate .3s var(--ease), visibility .3s;
+}
+.scroll-top.is-visible { opacity: 1; visibility: visible; translate: 0 0; }
+.scroll-top .icon { margin-inline: auto; font-size: 19px; }
+
+/* ============================================================
+   16. SCROLL REVEAL
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  translate: 0 16px;
+  transition: opacity .65s var(--ease), translate .65s var(--ease);
+}
+.reveal.is-in { opacity: 1; translate: 0 0; }
+
+/* ============================================================
+   17. RESPONSIVE — mobile-first, min-width only
+   ============================================================ */
+
+/* 480px — small phones get their stat row breathing room */
+@media (min-width: 480px) {
+  .hero__actions .btn { flex: 0 0 auto; }
+}
+
+/* 520px — two-up grids appear */
+@media (min-width: 520px) {
+  .grid--2up,
+  .grid--4up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 640px — three-item grids go two-up, last card spans full width */
+@media (min-width: 640px) {
+  .grid--3up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid--3up > :last-child { grid-column: 1 / -1; }
+  .quote-card { flex: 0 0 min(62%, 400px); }
+}
+
+/* 760px — communities side by side */
+@media (min-width: 760px) {
+  .grid--2col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .community-card .btn { width: auto; }
+}
+
+/* 780px — carousel arrows are only worth showing on pointer-friendly widths */
+@media (min-width: 780px) {
+  .carousel-ctrls { display: flex; }
+}
+
+/* 880px — three-up grids reach full width; contact splits */
+@media (min-width: 880px) {
+  .grid--3up { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid--3up > :last-child { grid-column: auto; }
+  .contact__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+  .quote-card { flex: 0 0 min(46%, 400px); }
+}
+
+/* 900px — the desktop layout proper */
+@media (min-width: 900px) {
+  .nav { display: flex; }
+  .nav-toggle { display: none; }
+  .menu { display: none; }
+
+  .hero__grid {
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+    gap: clamp(40px, 5vw, 72px);
+  }
+  .hero__portrait { margin-inline: 0 auto; }
+
+  .about__grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); }
+
+  .grid--4up { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  /* Alternating tree timeline */
+  .timeline::before { left: 50%; translate: -50% 0; }
+  .timeline { gap: 4px; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding-left: 0;
+    column-gap: 56px;
+  }
+  .tl-item::before { left: 50%; translate: -50% 0; top: 30px; }
+  .tl-item:nth-child(odd)  > .tl-card { grid-column: 1; }
+  .tl-item:nth-child(even) > .tl-card { grid-column: 2; }
+  /* Connector from card to trunk */
+  .tl-card::after {
+    content: '';
+    position: absolute;
+    top: 36px;
+    width: 22px;
+    height: 1.5px;
+    background: var(--line-strong);
+  }
+  .tl-item:nth-child(odd)  > .tl-card::after { right: -23px; }
+  .tl-item:nth-child(even) > .tl-card::after { left: -23px; }
+  .tl-card { position: relative; }
+}
+
+/* 1100px — header CTA has room without crowding the nav */
+@media (min-width: 1100px) {
+  .header__cta { display: inline-flex; }
+}
+
+/* Landscape phones: keep the hero from eating the whole viewport */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero { padding-top: calc(var(--header-h) + 20px); padding-bottom: 40px; }
+  .menu { max-height: calc(100dvh - var(--header-h)); }
+}
+
+/* ============================================================
+   18. MOTION PREFERENCES
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; translate: none; }
+  .portrait__glow { animation: none; }
+}
+
+/* ============================================================
+   19. PRINT
+   ============================================================ */
+@media print {
+  .header, .menu, .scroll-top, .carousel-ctrls, .carousel-dots,
+  .newsletter, .form, .hero__actions, .skip-link { display: none !important; }
+  body::before { display: none; }
+  body { background: #fff; color: #000; }
+  .section { padding-block: 18px; page-break-inside: avoid; }
+  .card, .tl-card, .quote-card { border-color: #bbb; background: none; }
+  .reveal { opacity: 1; translate: none; }
+  .tl-body { grid-template-rows: 1fr !important; }
+  a[href^="http"]::after { content: ' (' attr(href) ')'; font-size: .75em; color: #555; }
+}
+</style>
 </head>
 <body>
-    <!-- Loading Screen -->
-    <div class="loader-wrapper">
-        <div class="loader">
-            <div class="book-loader"></div>
-            <div class="loader-text">Loading Literary Magic...</div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ========== INLINE ICON SPRITE (no icon CDN, zero extra requests) ========== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 9 6 9-6"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5.5 11.5 6.5-6.5 6.5 6.5"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.2 12.2a6 6 0 0 0-8.5-8.5L5 10.5V19h8.5z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.5L12 17.4l-5.9 3.2 1.3-6.5L2.5 9.5l6.6-.8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6.5-11 11-5-5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10.5c0 6-8 11.5-8 11.5S4 16.5 4 10.5a8 8 0 0 1 16 0z"/><circle cx="12" cy="10.2" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M1.5 20h21"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="6"/><path d="m8.2 13.8-1.2 8 5-3 5 3-1.2-8"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.6a8.4 8.4 0 0 1-12.7 7.3L3 20.5l1.6-5.3A8.4 8.4 0 1 1 21 11.6z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.2 14 8.6l5.4 2-5.4 2-2 5.4-2-5.4-5.4-2 5.4-2z"/><path d="M19 16.5 19.8 18.7 22 19.5 19.8 20.3 19 22.5 18.2 20.3 16 19.5 18.2 18.7z"/></symbol>
+  <symbol id="i-child" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M9 21v-5l-2-1 1-5.5h8L17 15l-2 1v5"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.4"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2" y="5.2" width="20" height="13.6" rx="4.2"/><path d="M10.2 9.3 15.4 12l-5.2 2.7z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="4.4"/><path d="M7.2 10.4V17"/><circle cx="7.2" cy="7.1" r="1.15" fill="currentColor" stroke="none"/><path d="M11.4 17v-6.6M11.4 13.4a2.9 2.9 0 0 1 5.8 0V17"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18.9 3H21l-6.6 7.6L22.2 21h-6l-4.7-6.1L6.1 21H4l7.1-8.1L1.9 3h6.2l4.2 5.6z" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
+
+<!-- ========== HEADER ========== -->
+<header class="header" id="header">
+  <div class="wrap header__inner">
+    <a class="brand" href="#top" aria-label="Harshita Mishra — home">
+      <span class="brand__mark" aria-hidden="true">H</span>
+      <span class="brand__name">Harshita Mishra</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a class="nav__link" href="#about">About</a>
+      <a class="nav__link" href="#experience">Experience</a>
+      <a class="nav__link" href="#works">Works</a>
+      <a class="nav__link" href="#teaching">Teaching</a>
+      <a class="nav__link" href="#community">Community</a>
+      <a class="nav__link" href="#contact">Contact</a>
+    </nav>
+
+    <div class="header__actions">
+      <a class="btn btn--soft header__cta" href="#contact">
+        <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Work with me
+      </a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button"
+              aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ========== MOBILE MENU ========== -->
+<div class="menu" id="menu" data-menu="closed">
+  <a class="menu__link" href="#about"><span class="menu__index">01</span> About</a>
+  <a class="menu__link" href="#experience"><span class="menu__index">02</span> Experience</a>
+  <a class="menu__link" href="#works"><span class="menu__index">03</span> Works</a>
+  <a class="menu__link" href="#teaching"><span class="menu__index">04</span> Teaching</a>
+  <a class="menu__link" href="#voices"><span class="menu__index">05</span> Voices</a>
+  <a class="menu__link" href="#community"><span class="menu__index">06</span> Community</a>
+  <a class="menu__link" href="#contact"><span class="menu__index">07</span> Contact</a>
+  <a class="btn btn--primary" href="#contact">
+    <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Work with me
+  </a>
+</div>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ========== HERO ========== -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <p class="hero__status"><span class="hero__dot" aria-hidden="true"></span> Open for tutoring &amp; writing workshops</p>
+
+      <h1 class="hero__title" id="hero-title">Harshita<br>Mishra</h1>
+
+      <p class="hero__roles">
+        <span class="hero__roles-label">I work as an</span>
+        <span class="role-rotator" id="roleRotator" aria-live="polite">Educator</span>
+      </p>
+
+      <p class="hero__lede">
+        I teach children to love the page, and I build the rooms where writers find each other.
+        Five years in the classroom, two literary communities, and a stubborn belief that a good
+        sentence can change how someone sees their day.
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#contact">
+          <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg> Get in touch
+        </a>
+        <a class="btn btn--ghost" href="#works">
+          <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> Explore my work
+        </a>
+      </div>
+
+      <dl class="hero__stats">
+        <div class="stat">
+          <dd class="stat__num" data-count="1000" data-suffix="+">0</dd>
+          <dt class="stat__label">Students taught</dt>
         </div>
+        <div class="stat">
+          <dd class="stat__num" data-count="5000" data-suffix="+">0</dd>
+          <dt class="stat__label">Community members</dt>
+        </div>
+        <div class="stat">
+          <dd class="stat__num" data-count="95" data-suffix="%">0</dd>
+          <dt class="stat__label">Parent satisfaction</dt>
+        </div>
+      </dl>
     </div>
 
-    <!-- Floating Quotes Background -->
-    <div class="floating-quotes" id="quotesContainer"></div>
+    <div class="hero__portrait">
+      <span class="portrait__glow" aria-hidden="true"></span>
+      <div class="portrait__frame">
+        <img src="harshita-mishra.jpg" width="1440" height="1440"
+             alt="Portrait of Harshita Mishra" fetchpriority="high" decoding="async">
+      </div>
+      <div class="portrait__badge">
+        <svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg>
+        <div><b>5+ years</b><span>In the classroom</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Navigation -->
-    <header>
-        <nav>
-            <a href="#home" class="logo">Harshita Mishra</a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#portfolio">Works</a></li>
-                <li><a href="#teaching">Teaching</a></li>
-                <li><a href="#community">Community</a></li>
-                <li><a href="#contact">Contact</a></li>
+<!-- ========== ABOUT ========== -->
+<section class="section section--tinted" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">About</p>
+      <h2 class="section-title" id="about-title">Teaching is the day job. Storytelling is the reason.</h2>
+      <p class="section-sub">A passionate educator and storyteller bridging classrooms and communities through words.</p>
+    </div>
+
+    <div class="about__grid">
+      <div class="about__prose reveal">
+        <p>
+          I have spent the last five years teaching elementary students in New Delhi — the age where
+          reading either becomes a habit or becomes a chore. My work is mostly about making sure it
+          becomes a habit: <strong>200+ lesson plans</strong> built around how a particular child actually
+          learns, rather than how a syllabus assumes they do.
+        </p>
+        <p>
+          Alongside that, I founded <strong>Tengoku</strong> and <strong>Tweaked_Tales</strong> — two literary
+          communities that now hold more than <strong>5,000 writers and readers</strong>. They started as a
+          place to post poems at midnight and grew into weekly workshops, open mics, and a stream of
+          first-time writers getting published.
+        </p>
+        <p>
+          I am currently reading for a Bachelor's in Political Science and Office Management at
+          Shyama Prasad Mukherjee College, University of Delhi, with a professional certificate in
+          stenography along the way.
+        </p>
+
+        <blockquote class="pullquote">
+          &ldquo;A child who finds one book they love will find a hundred more on their own. My whole job
+          is engineering that first one.&rdquo;
+          <cite>Harshita Mishra</cite>
+        </blockquote>
+
+        <div class="about__chips">
+          <span class="chip">Curriculum design</span>
+          <span class="chip">Creative writing</span>
+          <span class="chip">Community building</span>
+          <span class="chip">Content strategy</span>
+          <span class="chip">Mentorship</span>
+          <span class="chip">Stenography</span>
+        </div>
+      </div>
+
+      <div class="about__aside grid grid--1 grid--2up reveal">
+        <article class="card">
+          <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg></span>
+          <h3 class="card__title">Teaching Excellence</h3>
+          <p class="card__text">Curriculum development, differentiated instruction and honest, structured student assessment.</p>
+        </article>
+        <article class="card">
+          <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+          <h3 class="card__title">Digital Leadership</h3>
+          <p class="card__text">Content creation, community moderation and a social strategy that grows rooms worth being in.</p>
+        </article>
+        <article class="card">
+          <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-feather"/></svg></span>
+          <h3 class="card__title">Creative Writing</h3>
+          <p class="card__text">Published author, literary mentorship and workshop facilitation for writers at every stage.</p>
+        </article>
+        <article class="card">
+          <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg></span>
+          <h3 class="card__title">Practical Skills</h3>
+          <p class="card__text">MS Office suite, digital publishing workflows and end-to-end project management.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EXPERIENCE ========== -->
+<section class="section" id="experience" aria-labelledby="exp-title">
+  <div class="wrap">
+    <div class="section-head section-head--center reveal">
+      <p class="eyebrow">Journey</p>
+      <h2 class="section-title" id="exp-title">Professional Journey</h2>
+      <p class="section-sub">Select a role to read the detail. A timeline of growth, impact and the occasional late night.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item tl-item--current is-active reveal">
+        <button class="tl-card" type="button" aria-expanded="true" aria-controls="tl-1">
+          <div class="tl-meta">
+            <span class="tl-date">2021 — Present</span>
+            <span class="tl-badge">Current</span>
+          </div>
+          <div class="tl-head">
+            <div>
+              <h3 class="tl-title">Senior Elementary Educator</h3>
+              <p class="tl-org">Private Educational Services · New Delhi</p>
+            </div>
+            <svg class="icon tl-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </div>
+          <div class="tl-body" id="tl-1"><div>
+            <ul class="tl-list">
+              <li>Taught 1000+ elementary students across five years, with a consistent 28% average grade improvement.</li>
+              <li>Designed and ran 200+ customised lesson plans using differentiated instruction.</li>
+              <li>Held a 95% parent satisfaction rate through structured, plain-language progress reporting.</li>
+              <li>Introduced teaching techniques that lifted student retention to 90%.</li>
             </ul>
-            <div class="menu-toggle" id="menuToggle">
-                <span></span>
-                <span></span>
-                <span></span>
+          </div></div>
+        </button>
+      </div>
+
+      <div class="tl-item tl-item--current reveal">
+        <button class="tl-card" type="button" aria-expanded="false" aria-controls="tl-2">
+          <div class="tl-meta">
+            <span class="tl-date">2022 — Present</span>
+            <span class="tl-badge">Current</span>
+          </div>
+          <div class="tl-head">
+            <div>
+              <h3 class="tl-title">Founder &amp; Chief Community Officer</h3>
+              <p class="tl-org">Tengoku &amp; Tweaked_Tales Literary Communities</p>
             </div>
-        </nav>
-    </header>
+            <svg class="icon tl-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </div>
+          <div class="tl-body" id="tl-2"><div>
+            <ul class="tl-list">
+              <li>Founded and scaled two literary communities to 5,000+ active members.</li>
+              <li>Generate 10,000+ monthly impressions through consistent, original content.</li>
+              <li>Mentor 200+ emerging writers — roughly 30% have reached a publication milestone.</li>
+              <li>Run weekly writing workshops and poetry open-mic sessions.</li>
+            </ul>
+          </div></div>
+        </button>
+      </div>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1>Harshita Mishra</h1>
-                <p class="subtitle">Author • Educator • Literary Influencer</p>
-                <p class="hero-description">
-                    Award-winning educator and digital content creator transforming education through innovative teaching and community leadership. Building literary bridges between tradition and technology.
-                </p>
-                <div class="hero-stats">
-                    <div class="stat">
-                        <span class="stat-number" data-count="1000">0</span>
-                        <span class="stat-label">Students Taught</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number" data-count="5000">0</span>
-                        <span class="stat-label">Community Members</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number" data-count="95">0</span>
-                        <span class="stat-label">% Satisfaction</span>
-                    </div>
-                </div>
-                <div class="cta-buttons">
-                    <a href="#contact" class="btn btn-primary">
-                        <i class="fas fa-envelope"></i> Get in Touch
-                    </a>
-                    <a href="#portfolio" class="btn btn-secondary">
-                        <i class="fas fa-book"></i> Explore Works
-                    </a>
-                </div>
+      <div class="tl-item reveal">
+        <button class="tl-card" type="button" aria-expanded="false" aria-controls="tl-3">
+          <div class="tl-meta">
+            <span class="tl-date">In progress</span>
+          </div>
+          <div class="tl-head">
+            <div>
+              <h3 class="tl-title">Bachelor of Arts</h3>
+              <p class="tl-org">Shyama Prasad Mukherjee College · University of Delhi</p>
             </div>
-            <div class="hero-image">
-                <div class="hero-image-wrapper">
-                    <div class="hero-image-bg"></div>
-                    <div class="hero-avatar">
-                        <i class="fas fa-feather-alt"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+            <svg class="icon tl-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </div>
+          <div class="tl-body" id="tl-3"><div>
+            <ul class="tl-list">
+              <li>Reading Political Science and Office Management.</li>
+              <li>Completed a professional certificate in Stenography.</li>
+              <li>Active member of the college literary societies.</li>
+            </ul>
+          </div></div>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- About Section -->
-    <section class="about animate-on-scroll" id="about">
-        <h2 class="section-title">About Me</h2>
-        <p class="section-subtitle">A passionate educator and storyteller bridging worlds through words</p>
-
-        <div class="about-content">
-            <div class="about-text">
-                <h3>Transforming Lives Through Education & Literature</h3>
-                <p>
-                    With over 5 years of teaching experience and a thriving digital presence, I've dedicated my life to nurturing young minds and fostering literary communities. My journey spans from traditional classroom teaching to building vibrant online spaces where creativity flourishes.
-                </p>
-                <p>
-                    As the founder of Tengoku and Tweaked_Tales literary communities, I've created platforms where over 5000 writers and readers come together to share their passion for storytelling. My approach combines personalized education with community-driven learning, resulting in remarkable student achievements and a 95% parent satisfaction rate.
-                </p>
-                <p>
-                    Currently pursuing my Bachelor's degree in Political Science and Office Management at Shyama Prasad Mukherjee College, University of Delhi, I continue to expand my knowledge while sharing it with others through innovative teaching methodologies.
-                </p>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-item">
-                    <h4>Teaching Excellence</h4>
-                    <p>Curriculum Development, Differentiated Instruction, Student Assessment</p>
-                </div>
-                <div class="skill-item">
-                    <h4>Digital Leadership</h4>
-                    <p>Content Creation, Community Building, Social Media Strategy</p>
-                </div>
-                <div class="skill-item">
-                    <h4>Creative Writing</h4>
-                    <p>Published Author, Literary Mentorship, Workshop Facilitation</p>
-                </div>
-                <div class="skill-item">
-                    <h4>Technical Skills</h4>
-                    <p>MS Office Suite, Digital Publishing, Project Management</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Timeline -->
-    <section class="experience animate-on-scroll" id="experience">
-        <h2 class="section-title">Professional Journey</h2>
-        <p class="section-subtitle">A timeline of growth, impact, and achievement</p>
-
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-date">2021 - Present</div>
-                <div class="timeline-title">Senior Elementary Educator</div>
-                <div class="timeline-company">Private Educational Services, New Delhi</div>
-                <div class="timeline-description">
-                    <ul>
-                        <li>Educated 1000+ elementary students over 5 years with consistent 28% grade improvement</li>
-                        <li>Designed and implemented 200+ customized lesson plans using differentiated instruction</li>
-                        <li>Achieved 95% parent satisfaction rate through structured progress reporting</li>
-                        <li>Pioneered innovative teaching techniques resulting in 90% student retention rate</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-date">2022 - Present</div>
-                <div class="timeline-title">Founder & Chief Community Officer</div>
-                <div class="timeline-company">Tengoku & Tweaked_Tales Literary Communities</div>
-                <div class="timeline-description">
-                    <ul>
-                        <li>Founded and scaled 2 literary communities to 5000+ active members</li>
-                        <li>Generate 10,000+ monthly impressions through strategic content creation</li>
-                        <li>Mentor 200+ emerging writers with 30% achieving publication milestones</li>
-                        <li>Organize weekly writing workshops and poetry sessions</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-date">In Progress</div>
-                <div class="timeline-title">Bachelor of Arts</div>
-                <div class="timeline-company">Shyama Prasad Mukherjee College, University of Delhi</div>
-                <div class="timeline-description">
-                    <ul>
-                        <li>Pursuing degree in Political Science & Office Management</li>
-                        <li>Completed Professional Certificate in Stenography</li>
-                        <li>Active participant in college literary societies</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Achievements Section -->
-    <section class="achievements animate-on-scroll" id="achievements">
-        <h2 class="section-title">Key Achievements</h2>
-        <p class="section-subtitle">Numbers that tell a story of impact and excellence</p>
-
-        <div class="achievements-grid">
-            <div class="achievement-card">
-                <div class="achievement-icon">
-                    <i class="fas fa-graduation-cap"></i>
-                </div>
-                <div class="achievement-number" data-count="1000">0</div>
-                <div class="achievement-label">Students Taught</div>
-            </div>
-
-            <div class="achievement-card">
-                <div class="achievement-icon">
-                    <i class="fas fa-users"></i>
-                </div>
-                <div class="achievement-number" data-count="5000">0</div>
-                <div class="achievement-label">Community Members</div>
-            </div>
-
-            <div class="achievement-card">
-                <div class="achievement-icon">
-                    <i class="fas fa-chart-line"></i>
-                </div>
-                <div class="achievement-number" data-count="28">0</div>
-                <div class="achievement-label">% Grade Improvement</div>
-            </div>
-
-            <div class="achievement-card">
-                <div class="achievement-icon">
-                    <i class="fas fa-star"></i>
-                </div>
-                <div class="achievement-number" data-count="95">0</div>
-                <div class="achievement-label">% Satisfaction Rate</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Portfolio Section -->
-    <section class="portfolio animate-on-scroll" id="portfolio">
-        <h2 class="section-title">Literary Works</h2>
-        <p class="section-subtitle">A collection of stories, poems, and educational content</p>
-
-        <div class="portfolio-grid">
-            <div class="portfolio-card">
-                <div class="portfolio-image">
-                    <i class="fas fa-book-open"></i>
-                </div>
-                <div class="portfolio-content">
-                    <h3 class="portfolio-title">Published Stories</h3>
-                    <p class="portfolio-category">Fiction & Poetry</p>
-                    <p class="portfolio-description">A collection of original stories and poems exploring themes of identity, growth, and human connection.</p>
-                </div>
-            </div>
-
-            <div class="portfolio-card">
-                <div class="portfolio-image">
-                    <i class="fas fa-pen-fancy"></i>
-                </div>
-                <div class="portfolio-content">
-                    <h3 class="portfolio-title">Educational Resources</h3>
-                    <p class="portfolio-category">Teaching Materials</p>
-                    <p class="portfolio-description">Innovative lesson plans and educational content designed to inspire young learners.</p>
-                </div>
-            </div>
-
-            <div class="portfolio-card">
-                <div class="portfolio-image">
-                    <i class="fas fa-comments"></i>
-                </div>
-                <div class="portfolio-content">
-                    <h3 class="portfolio-title">Community Anthologies</h3>
-                    <p class="portfolio-category">Collaborative Works</p>
-                    <p class="portfolio-description">Curated collections featuring talented writers from our literary communities.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Teaching Section -->
-    <section class="teaching animate-on-scroll" id="teaching">
-        <h2 class="section-title">Teaching Services</h2>
-        <p class="section-subtitle">Personalized education that makes a difference</p>
-
-        <div class="teaching-services">
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-child"></i>
-                </div>
-                <h3 class="service-title">Elementary Education</h3>
-                <p class="service-description">Comprehensive tutoring for elementary students with personalized attention</p>
-                <ul class="service-features">
-                    <li>Core subjects mastery</li>
-                    <li>Homework assistance</li>
-                    <li>Test preparation</li>
-                    <li>Progress tracking</li>
-                </ul>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-feather"></i>
-                </div>
-                <h3 class="service-title">Creative Writing</h3>
-                <p class="service-description">Workshops and mentorship for aspiring writers of all ages</p>
-                <ul class="service-features">
-                    <li>Story development</li>
-                    <li>Poetry workshops</li>
-                    <li>Writing techniques</li>
-                    <li>Publication guidance</li>
-                </ul>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-laptop"></i>
-                </div>
-                <h3 class="service-title">Online Workshops</h3>
-                <p class="service-description">Virtual learning experiences for global audiences</p>
-                <ul class="service-features">
-                    <li>Interactive sessions</li>
-                    <li>Digital resources</li>
-                    <li>Community support</li>
-                    <li>Flexible scheduling</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials Section -->
-    <section class="testimonials animate-on-scroll" id="testimonials">
-        <h2 class="section-title">What People Say</h2>
-        <p class="section-subtitle">Words from students, parents, and community members</p>
-
-        <div class="testimonials-container">
-            <div class="testimonial-carousel">
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p class="testimonial-text">
-                        "Miss Harshita transformed my child's approach to learning. The personalized attention and innovative teaching methods have resulted in remarkable improvement."
-                    </p>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div class="testimonial-info">
-                            <div class="testimonial-name">Priya Sharma</div>
-                            <div class="testimonial-role">Parent</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p class="testimonial-text">
-                        "The literary community she's built has been a game-changer for my writing journey. The support and feedback are invaluable."
-                    </p>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div class="testimonial-info">
-                            <div class="testimonial-name">Rahul Verma</div>
-                            <div class="testimonial-role">Community Member</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p class="testimonial-text">
-                        "Her teaching style makes learning fun and engaging. I've improved so much in all my subjects thanks to her guidance."
-                    </p>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div class="testimonial-info">
-                            <div class="testimonial-name">Ananya Singh</div>
-                            <div class="testimonial-role">Student</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <p class="testimonial-text">
-                        "The workshops are incredibly insightful. Harshita's passion for literature and education shines through in everything she does."
-                    </p>
-                    <div class="testimonial-author">
-                        <div class="testimonial-avatar">
-                            <i class="fas fa-user"></i>
-                        </div>
-                        <div class="testimonial-info">
-                            <div class="testimonial-name">Meera Patel</div>
-                            <div class="testimonial-role">Workshop Participant</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Community Section -->
-    <section class="community animate-on-scroll" id="community">
-        <h2 class="section-title">Literary Communities</h2>
-        <p class="section-subtitle">Building bridges between writers and readers</p>
-
-        <div class="community-grid">
-            <div class="community-card">
-                <h3 class="community-logo">Tengoku</h3>
-                <div class="community-members">2,500+</div>
-                <div class="community-label">Active Members</div>
-                <p class="community-description">
-                    A vibrant space for literary enthusiasts to share their passion for storytelling, poetry, and creative expression.
-                </p>
-                <ul class="community-features">
-                    <li>Weekly writing challenges</li>
-                    <li>Poetry open mic sessions</li>
-                    <li>Author spotlights</li>
-                    <li>Reading clubs</li>
-                </ul>
-                <a href="https://www.instagram.com/tengoku.7" target="_blank" class="btn btn-primary">
-                    <i class="fab fa-instagram"></i> Join Community
-                </a>
-            </div>
-
-            <div class="community-card">
-                <h3 class="community-logo">Tweaked_Tales</h3>
-                <div class="community-members">2,500+</div>
-                <div class="community-label">Creative Writers</div>
-                <p class="community-description">
-                    Where stories take unexpected turns and creativity knows no bounds. A playground for experimental writers.
-                </p>
-                <ul class="community-features">
-                    <li>Story collaboration projects</li>
-                    <li>Writing workshops</li>
-                    <li>Feedback sessions</li>
-                    <li>Publishing opportunities</li>
-                </ul>
-                <a href="#" class="btn btn-primary">
-                    <i class="fas fa-users"></i> Join Community
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Social Media Section -->
-    <section class="social-media animate-on-scroll" id="social">
-        <h2 class="section-title">Connect With Me</h2>
-        <p class="section-subtitle">Follow my journey across digital platforms</p>
-
-        <div class="social-links">
-            <a href="https://www.youtube.com/@astitva-h7p" target="_blank" class="social-link">
-                <i class="fab fa-youtube"></i>
-                <span>YouTube</span>
-            </a>
-
-            <a href="https://www.instagram.com/septharshita" target="_blank" class="social-link">
-                <i class="fab fa-instagram"></i>
-                <span>Personal</span>
-            </a>
-
-            <a href="https://www.instagram.com/tengoku.7" target="_blank" class="social-link">
-                <i class="fab fa-instagram"></i>
-                <span>Tengoku</span>
-            </a>
-
-            <a href="https://www.linkedin.com/in/harshita-mishra-22b2a3337/" target="_blank" class="social-link">
-                <i class="fab fa-linkedin"></i>
-                <span>LinkedIn</span>
-            </a>
-
-            <a href="https://x.com/septharshita0" target="_blank" class="social-link">
-                <i class="fab fa-twitter"></i>
-                <span>Twitter</span>
-            </a>
-
-            <a href="mailto:harshitam966@gmail.com" class="social-link">
-                <i class="fas fa-envelope"></i>
-                <span>Email</span>
-            </a>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact animate-on-scroll" id="contact">
-        <h2 class="section-title">Get In Touch</h2>
-        <p class="section-subtitle">Let's create something amazing together</p>
-
-        <div class="contact-content">
-            <div class="contact-info">
-                <h3>Let's Connect</h3>
-                <p>
-                    Whether you're interested in tutoring services, writing workshops, or joining our literary communities, I'd love to hear from you. Let's discuss how we can work together to achieve your educational and creative goals.
-                </p>
-
-                <ul class="contact-details">
-                    <li>
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Dwarka, New Delhi 110046</span>
-                    </li>
-                    <li>
-                        <i class="fas fa-envelope"></i>
-                        <span>harshitam966@gmail.com</span>
-                    </li>
-                    <li>
-                        <i class="fas fa-clock"></i>
-                        <span>Available: Mon-Sat, 9 AM - 7 PM</span>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="contact-form">
-                <form id="contactForm">
-                    <div class="form-group">
-                        <label for="name">Your Name</label>
-                        <input type="text" id="name" name="name" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="subject">Subject</label>
-                        <input type="text" id="subject" name="subject" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" required></textarea>
-                    </div>
-
-                    <button type="submit" class="form-submit">
-                        <i class="fas fa-paper-plane"></i> Send Message
-                    </button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Newsletter Section -->
-    <div class="newsletter animate-on-scroll">
-        <h3>Join My Newsletter</h3>
-        <p>Get updates on new content, workshops, and community events</p>
-        <form class="newsletter-form" id="newsletterForm">
-            <input type="email" placeholder="Enter your email" required>
-            <button type="submit">Subscribe</button>
-        </form>
+<!-- ========== IMPACT ========== -->
+<section class="section section--tinted" id="impact" aria-labelledby="impact-title">
+  <div class="wrap">
+    <div class="section-head section-head--center reveal">
+      <p class="eyebrow">Impact</p>
+      <h2 class="section-title" id="impact-title">Numbers worth keeping</h2>
+      <p class="section-sub">The measurable side of five years of teaching and community work.</p>
     </div>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-links">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#portfolio">Works</a>
-                <a href="#teaching">Teaching</a>
-                <a href="#community">Community</a>
-                <a href="#contact">Contact</a>
-            </div>
+    <div class="grid grid--1 grid--4up">
+      <article class="card award-card reveal">
+        <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg></span>
+        <span class="stat__num" data-count="1000" data-suffix="+">0</span>
+        <span class="stat__label">Students taught</span>
+      </article>
+      <article class="card award-card reveal">
+        <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+        <span class="stat__num" data-count="5000" data-suffix="+">0</span>
+        <span class="stat__label">Community members</span>
+      </article>
+      <article class="card award-card reveal">
+        <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span>
+        <span class="stat__num" data-count="28" data-suffix="%">0</span>
+        <span class="stat__label">Avg. grade improvement</span>
+      </article>
+      <article class="card award-card reveal">
+        <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg></span>
+        <span class="stat__num" data-count="95" data-suffix="%">0</span>
+        <span class="stat__label">Parent satisfaction</span>
+      </article>
+    </div>
+  </div>
+</section>
 
-            <div class="footer-social">
-                <a href="https://www.youtube.com/@astitva-h7p" target="_blank">
-                    <i class="fab fa-youtube"></i>
-                </a>
-                <a href="https://www.instagram.com/septharshita" target="_blank">
-                    <i class="fab fa-instagram"></i>
-                </a>
-                <a href="mailto:harshitam966@gmail.com">
-                    <i class="fas fa-envelope"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/harshita-mishra-22b2a3337/" target="_blank">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-            </div>
-
-            <p class="copyright">
-                © 2024 Harshita Mishra. All rights reserved. | Designed with passion and purpose
-            </p>
-        </div>
-    </footer>
-
-    <!-- Scroll to Top Button -->
-    <div class="scroll-top" id="scrollTop">
-        <i class="fas fa-arrow-up"></i>
+<!-- ========== WORKS ========== -->
+<section class="section" id="works" aria-labelledby="works-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Literary works</p>
+      <h2 class="section-title" id="works-title">Stories, poems and the things I make for classrooms</h2>
+      <p class="section-sub">A collection of original writing and the educational material that grew out of teaching it.</p>
     </div>
 
-    <!-- JavaScript -->
-    <script>
-        // Literary Quotes
-        const quotes = [
-            "Beware; for I am fearless, and therefore powerful. —Mary Shelley",
-            "I have been bent and broken, but— I hope— into a better shape. —Charles Dickens",
-            "Anyone who ever gave you confidence, you owe them a lot. —Truman Capote",
-            "The thing is—fear can't hurt you any more than a dream. —William Golding",
-            "It's no use going back to yesterday, because I was a different person then. —Lewis Carroll",
-            "Life is to be lived, not controlled... —Ralph Ellison",
-            "I know not all that may be coming, but be it what it will, I'll go to it laughing. —Herman Melville",
-            "It's in vain to recall the past, unless it works some influence upon the present —Charles Dickens",
-            "It's much better to do good in a way that no one knows anything about it. —Leo Tolstoy",
-            "If you tell the truth you do not need a good memory. —Mark Twain",
-            "You never know what worse luck your bad luck has saved you from. —Cormac McCarthy",
-            "Life appears to me too short to be spent in nursing animosity or registering wrongs. —Charlotte Bronte"
-        ];
+    <div class="grid grid--1 grid--3up">
+      <article class="card reveal">
+        <span class="work-card__index">01</span>
+        <span class="card__icon" style="margin-top:14px"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
+        <h3 class="card__title">Published Stories</h3>
+        <p class="card__text">Original short fiction and poetry circling identity, growth and the small negotiations of human connection.</p>
+        <div class="work-card__tags"><span class="tag">Fiction</span><span class="tag">Poetry</span></div>
+      </article>
 
-        // Generate floating quotes
-        function generateFloatingQuotes() {
-            const container = document.getElementById('quotesContainer');
-            const quoteCount = 15;
+      <article class="card reveal">
+        <span class="work-card__index">02</span>
+        <span class="card__icon" style="margin-top:14px"><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></span>
+        <h3 class="card__title">Educational Resources</h3>
+        <p class="card__text">Lesson plans, reading ladders and worksheets designed to get a reluctant eight-year-old to turn the page.</p>
+        <div class="work-card__tags"><span class="tag">Curriculum</span><span class="tag">Worksheets</span></div>
+      </article>
 
-            for (let i = 0; i < quoteCount; i++) {
-                const quote = document.createElement('div');
-                quote.className = 'quote-particle';
-                quote.textContent = quotes[Math.floor(Math.random() * quotes.length)];
-                quote.style.top = `${Math.random() * 100}%`;
-                quote.style.animationDelay = `${Math.random() * 30}s`;
-                quote.style.animationDuration = `${30 + Math.random() * 20}s`;
-                container.appendChild(quote);
-            }
-        }
+      <article class="card reveal">
+        <span class="work-card__index">03</span>
+        <span class="card__icon" style="margin-top:14px"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg></span>
+        <h3 class="card__title">Community Anthologies</h3>
+        <p class="card__text">Curated collections featuring writers from Tengoku and Tweaked_Tales — many of them published for the first time.</p>
+        <div class="work-card__tags"><span class="tag">Anthology</span><span class="tag">Editing</span></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-        // Loading screen
-        $(window).on('load', function() {
-            setTimeout(function() {
-                $('.loader-wrapper').fadeOut('slow');
-                generateFloatingQuotes();
-            }, 1500);
-        });
+<!-- ========== TEACHING ========== -->
+<section class="section section--tinted" id="teaching" aria-labelledby="teach-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Teaching</p>
+      <h2 class="section-title" id="teach-title">How we can work together</h2>
+      <p class="section-sub">Personalised education, in person in Delhi or online from anywhere.</p>
+    </div>
 
-        // Mobile menu toggle
-        $('#menuToggle').click(function() {
-            $('#navLinks').toggleClass('active');
-            $(this).toggleClass('active');
-        });
+    <div class="grid grid--1 grid--3up">
+      <article class="card reveal">
+        <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-child"/></svg></span>
+        <h3 class="card__title">Elementary Education</h3>
+        <p class="card__text">One-to-one and small-group tutoring for elementary students, built around the child in front of me.</p>
+        <ul class="feature-list">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Core subject mastery</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Homework assistance</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Test preparation</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Written progress tracking</li>
+        </ul>
+      </article>
 
-        // Smooth scroll for navigation links
-        $('a[href^="#"]').on('click', function(e) {
-            e.preventDefault();
-            const target = $(this.getAttribute('href'));
-            if (target.length) {
-                $('html, body').animate({
-                    scrollTop: target.offset().top - 80
-                }, 1000);
-                $('#navLinks').removeClass('active');
-                $('#menuToggle').removeClass('active');
-            }
-        });
+      <article class="card reveal">
+        <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-feather"/></svg></span>
+        <h3 class="card__title">Creative Writing</h3>
+        <p class="card__text">Workshops and one-to-one mentorship for writers of any age who want to finish the thing.</p>
+        <ul class="feature-list">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Story development</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Poetry workshops</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Craft and technique</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Publication guidance</li>
+        </ul>
+      </article>
 
-        // Header background on scroll
-        $(window).scroll(function() {
-            if ($(this).scrollTop() > 100) {
-                $('header').addClass('scrolled');
-            } else {
-                $('header').removeClass('scrolled');
-            }
-        });
+      <article class="card reveal">
+        <span class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg></span>
+        <h3 class="card__title">Online Workshops</h3>
+        <p class="card__text">Live virtual sessions for groups and communities, with resources you keep afterwards.</p>
+        <ul class="feature-list">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Interactive live sessions</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Downloadable resources</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Ongoing community support</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Flexible scheduling</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
 
-        // Scroll to top button
-        $(window).scroll(function() {
-            if ($(this).scrollTop() > 500) {
-                $('#scrollTop').addClass('active');
-            } else {
-                $('#scrollTop').removeClass('active');
-            }
-        });
+<!-- ========== VOICES ========== -->
+<section class="section" id="voices" aria-labelledby="voices-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Voices</p>
+      <h2 class="section-title" id="voices-title">What students, parents and writers say</h2>
+      <p class="section-sub">Swipe through, or use the arrows.</p>
+    </div>
 
-        $('#scrollTop').click(function() {
-            $('html, body').animate({scrollTop: 0}, 1000);
-        });
+    <div class="carousel" id="carousel" tabindex="0" role="region" aria-label="Testimonials, scrollable">
+      <figure class="quote-card">
+        <div class="quote-card__stars" role="img" aria-label="5 out of 5">
+          <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+        </div>
+        <blockquote class="quote-card__text">My son used to hide his reading homework under the sofa. Six months in, he finishes a chapter book every fortnight and tells me the whole plot at dinner whether I ask for it or not.</blockquote>
+        <figcaption class="quote-card__author">
+          <span class="quote-card__avatar" aria-hidden="true">N</span>
+          <span><span class="quote-card__name">Neha Sethi</span><span class="quote-card__role">Parent</span></span>
+        </figcaption>
+      </figure>
 
-        // Animate on scroll
-        function animateOnScroll() {
-            $('.animate-on-scroll').each(function() {
-                const elementTop = $(this).offset().top;
-                const elementBottom = elementTop + $(this).outerHeight();
-                const viewportTop = $(window).scrollTop();
-                const viewportBottom = viewportTop + $(window).height();
+      <figure class="quote-card">
+        <div class="quote-card__stars" role="img" aria-label="5 out of 5">
+          <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+        </div>
+        <blockquote class="quote-card__text">I was scared of writing essays. She made me start with one paragraph about my dog. Now I write the longest answers in my class and my teacher reads them out.</blockquote>
+        <figcaption class="quote-card__author">
+          <span class="quote-card__avatar" aria-hidden="true">I</span>
+          <span><span class="quote-card__name">Ishaan Kapoor</span><span class="quote-card__role">Student, Class 5</span></span>
+        </figcaption>
+      </figure>
 
-                if (elementBottom > viewportTop && elementTop < viewportBottom) {
-                    $(this).addClass('animated');
-                }
-            });
-        }
+      <figure class="quote-card">
+        <div class="quote-card__stars" role="img" aria-label="5 out of 5">
+          <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+        </div>
+        <blockquote class="quote-card__text">What I appreciate most is the honesty. The progress notes tell me exactly where my daughter is struggling, in plain language, with an actual plan attached. No vague reassurance.</blockquote>
+        <figcaption class="quote-card__author">
+          <span class="quote-card__avatar" aria-hidden="true">V</span>
+          <span><span class="quote-card__name">Vikram Anand</span><span class="quote-card__role">Parent</span></span>
+        </figcaption>
+      </figure>
 
-        $(window).on('scroll', animateOnScroll);
-        animateOnScroll();
+      <figure class="quote-card">
+        <div class="quote-card__stars" role="img" aria-label="5 out of 5">
+          <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+        </div>
+        <blockquote class="quote-card__text">The literary community she built has been a turning point in my writing. The support and the feedback are genuinely invaluable.</blockquote>
+        <figcaption class="quote-card__author">
+          <span class="quote-card__avatar" aria-hidden="true">R</span>
+          <span><span class="quote-card__name">Rahul Verma</span><span class="quote-card__role">Community member</span></span>
+        </figcaption>
+      </figure>
 
-        // Counter animation
-        function countUp() {
-            $('.stat-number, .achievement-number').each(function() {
-                const $this = $(this);
-                const countTo = $this.attr('data-count');
+      <figure class="quote-card">
+        <div class="quote-card__stars" role="img" aria-label="5 out of 5">
+          <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+        </div>
+        <blockquote class="quote-card__text">She teaches two of my children, who learn nothing alike, and somehow both of them look forward to the sessions. Anyone who has raised two children will know that is not a small thing.</blockquote>
+        <figcaption class="quote-card__author">
+          <span class="quote-card__avatar" aria-hidden="true">S</span>
+          <span><span class="quote-card__name">Sunita Rawat</span><span class="quote-card__role">Parent</span></span>
+        </figcaption>
+      </figure>
 
-                if ($this.hasClass('counted')) return;
+      <figure class="quote-card">
+        <div class="quote-card__stars" role="img" aria-label="5 out of 5">
+          <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+        </div>
+        <blockquote class="quote-card__text">Her teaching makes learning feel like something I want to do. I have improved across all my subjects because of her.</blockquote>
+        <figcaption class="quote-card__author">
+          <span class="quote-card__avatar" aria-hidden="true">A</span>
+          <span><span class="quote-card__name">Ananya Singh</span><span class="quote-card__role">Student, Class 7</span></span>
+        </figcaption>
+      </figure>
 
-                const elementTop = $this.offset().top;
-                const viewportBottom = $(window).scrollTop() + $(window).height();
+      <figure class="quote-card">
+        <div class="quote-card__stars" role="img" aria-label="5 out of 5">
+          <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+        </div>
+        <blockquote class="quote-card__text">I had been sitting on the same unfinished story for two years. Three feedback sessions in Tweaked_Tales and it was done, and then it was published.</blockquote>
+        <figcaption class="quote-card__author">
+          <span class="quote-card__avatar" aria-hidden="true">F</span>
+          <span><span class="quote-card__name">Fatima Sheikh</span><span class="quote-card__role">Tweaked_Tales writer</span></span>
+        </figcaption>
+      </figure>
 
-                if (elementTop < viewportBottom) {
-                    $this.addClass('counted');
-                    $({countNum: 0}).animate({
-                        countNum: countTo
-                    }, {
-                        duration: 2000,
-                        easing: 'swing',
-                        step: function() {
-                            $this.text(Math.floor(this.countNum));
-                        },
-                        complete: function() {
-                            $this.text(this.countNum + '+');
-                        }
-                    });
-                }
-            });
-        }
+      <figure class="quote-card">
+        <div class="quote-card__stars" role="img" aria-label="5 out of 5">
+          <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+        </div>
+        <blockquote class="quote-card__text">My daughter's marks went up, but the real change is that she argues with me about books now. Harshita gave her opinions, which I did not order but will happily keep.</blockquote>
+        <figcaption class="quote-card__author">
+          <span class="quote-card__avatar" aria-hidden="true">D</span>
+          <span><span class="quote-card__name">Deepa Krishnan</span><span class="quote-card__role">Parent</span></span>
+        </figcaption>
+      </figure>
 
-        $(window).on('scroll', countUp);
-        countUp();
+      <figure class="quote-card">
+        <div class="quote-card__stars" role="img" aria-label="5 out of 5">
+          <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+        </div>
+        <blockquote class="quote-card__text">Tengoku is the rare online space that stayed kind as it grew. The Friday open mics are genuinely the best part of my week.</blockquote>
+        <figcaption class="quote-card__author">
+          <span class="quote-card__avatar" aria-hidden="true">A</span>
+          <span><span class="quote-card__name">Aditya Nair</span><span class="quote-card__role">Tengoku member</span></span>
+        </figcaption>
+      </figure>
 
-        // Form submission
-        $('#contactForm').on('submit', function(e) {
-            e.preventDefault();
+      <figure class="quote-card">
+        <div class="quote-card__stars" role="img" aria-label="5 out of 5">
+          <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+        </div>
+        <blockquote class="quote-card__text">The workshops are consistently insightful. Harshita's love for literature and teaching comes through in everything she runs.</blockquote>
+        <figcaption class="quote-card__author">
+          <span class="quote-card__avatar" aria-hidden="true">M</span>
+          <span><span class="quote-card__name">Meera Patel</span><span class="quote-card__role">Workshop participant</span></span>
+        </figcaption>
+      </figure>
 
-            // Get form data
-            const formData = {
-                name: $('#name').val(),
-                email: $('#email').val(),
-                subject: $('#subject').val(),
-                message: $('#message').val()
-            };
+      <figure class="quote-card">
+        <div class="quote-card__stars" role="img" aria-label="5 out of 5">
+          <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+        </div>
+        <blockquote class="quote-card__text">We tried three tutors before her. She is the only one who asked what my son enjoys before she asked what he scores.</blockquote>
+        <figcaption class="quote-card__author">
+          <span class="quote-card__avatar" aria-hidden="true">K</span>
+          <span><span class="quote-card__name">Kavita Menon</span><span class="quote-card__role">Parent</span></span>
+        </figcaption>
+      </figure>
 
-            // Show success message (in production, this would send to a server)
-            alert('Thank you for your message! I will get back to you soon.');
-            this.reset();
-        });
+      <figure class="quote-card">
+        <div class="quote-card__stars" role="img" aria-label="5 out of 5">
+          <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+        </div>
+        <blockquote class="quote-card__text">Maths was the subject I dreaded. She never once made me feel slow for asking the same question twice. I got 88 this term.</blockquote>
+        <figcaption class="quote-card__author">
+          <span class="quote-card__avatar" aria-hidden="true">D</span>
+          <span><span class="quote-card__name">Diya Malhotra</span><span class="quote-card__role">Student, Class 6</span></span>
+        </figcaption>
+      </figure>
+    </div>
 
-        $('#newsletterForm').on('submit', function(e) {
-            e.preventDefault();
-            alert('Thank you for subscribing to the newsletter!');
-            this.reset();
-        });
+    <div class="carousel-bar">
+      <div class="carousel-dots" id="carouselDots"></div>
+      <div class="carousel-ctrls">
+        <button class="icon-btn" type="button" data-carousel="prev" aria-label="Previous testimonial">
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+        </button>
+        <button class="icon-btn" type="button" data-carousel="next" aria-label="Next testimonial">
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // Testimonial carousel auto-scroll
-        let testimonialScroll = setInterval(function() {
-            const carousel = $('.testimonial-carousel');
-            const scrollAmount = carousel.scrollLeft() + 370;
-            const maxScroll = carousel[0].scrollWidth - carousel.width();
+<!-- ========== COMMUNITY ========== -->
+<section class="section section--tinted" id="community" aria-labelledby="comm-title">
+  <div class="wrap">
+    <div class="section-head section-head--center reveal">
+      <p class="eyebrow">Communities</p>
+      <h2 class="section-title" id="comm-title">Literary Communities</h2>
+      <p class="section-sub">Building bridges between writers and readers — two rooms, five thousand people.</p>
+    </div>
 
-            if (scrollAmount >= maxScroll) {
-                carousel.animate({scrollLeft: 0}, 500);
-            } else {
-                carousel.animate({scrollLeft: scrollAmount}, 500);
-            }
-        }, 5000);
+    <div class="grid grid--1 grid--2col">
+      <article class="community-card reveal">
+        <h3 class="community-card__name">Tengoku</h3>
+        <p class="community-card__count"><b>2,500+</b><span>Active members</span></p>
+        <p class="card__text">A vibrant space for literary enthusiasts to share storytelling, poetry and creative work in progress.</p>
+        <ul class="feature-list">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Weekly writing challenges</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Poetry open-mic sessions</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Author spotlights</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Reading clubs</li>
+        </ul>
+        <a class="btn btn--primary" href="https://www.instagram.com/tengoku.7" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg> Join Tengoku
+        </a>
+      </article>
 
-        // Pause auto-scroll on hover
-        $('.testimonial-carousel').hover(
-            function() { clearInterval(testimonialScroll); },
-            function() {
-                testimonialScroll = setInterval(function() {
-                    const carousel = $('.testimonial-carousel');
-                    const scrollAmount = carousel.scrollLeft() + 370;
-                    const maxScroll = carousel[0].scrollWidth - carousel.width();
+      <article class="community-card reveal">
+        <h3 class="community-card__name">Tweaked_Tales</h3>
+        <p class="community-card__count"><b>2,500+</b><span>Creative writers</span></p>
+        <p class="card__text">Where stories take unexpected turns. A playground for experimental writers who like breaking the shape.</p>
+        <ul class="feature-list">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Story collaboration projects</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Writing workshops</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Structured feedback sessions</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Publishing opportunities</li>
+        </ul>
+        <a class="btn btn--primary" href="mailto:harshitam966@gmail.com?subject=Joining%20Tweaked_Tales">
+          <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> Request an invite
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
 
-                    if (scrollAmount >= maxScroll) {
-                        carousel.animate({scrollLeft: 0}, 500);
-                    } else {
-                        carousel.animate({scrollLeft: scrollAmount}, 500);
-                    }
-                }, 5000);
-            }
-        );
+<!-- ========== CONTACT ========== -->
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Contact</p>
+      <h2 class="section-title" id="contact-title">Let's start a conversation</h2>
+      <p class="section-sub">Tutoring, a workshop for your group, or just a good argument about a book — all welcome.</p>
+    </div>
 
-        // Add random quote display in different sections
-        function displayRandomQuotes() {
-            const sections = ['about', 'experience', 'portfolio', 'teaching'];
-            sections.forEach(section => {
-                const element = document.getElementById(section);
-                if (element && Math.random() > 0.5) {
-                    const quote = quotes[Math.floor(Math.random() * quotes.length)];
-                    const quoteElement = document.createElement('div');
-                    quoteElement.style.cssText = `
-                        font-family: 'Crimson Text', serif;
-                        font-style: italic;
-                        color: rgba(139, 115, 85, 0.3);
-                        font-size: 1.2rem;
-                        text-align: center;
-                        margin: 2rem 0;
-                        padding: 1rem;
-                    `;
-                    quoteElement.textContent = quote;
-                    element.insertBefore(quoteElement, element.children[2]);
-                }
-            });
-        }
+    <div class="contact__grid">
+      <div class="reveal">
+        <ul class="contact__details" style="margin-top:0">
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            <a href="mailto:harshitam966@gmail.com">harshitam966@gmail.com</a>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+            <span>Dwarka, New Delhi 110046</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+            <span>Monday to Saturday, 9 AM – 7 PM IST</span>
+          </li>
+        </ul>
 
-        // Initialize random quotes after page load
-        $(document).ready(function() {
-            displayRandomQuotes();
-        });
+        <h3 class="card__title" style="margin-top:34px">Elsewhere</h3>
+        <div class="link-rows" style="margin-top:14px">
+          <a class="link-row" href="https://www.instagram.com/septharshita" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>
+            <span class="link-row__name">Instagram</span>
+            <span class="link-row__handle">@septharshita</span>
+            <svg class="icon link-row__arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+          </a>
+          <a class="link-row" href="https://www.instagram.com/tengoku.7" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>
+            <span class="link-row__name">Tengoku</span>
+            <span class="link-row__handle">@tengoku.7</span>
+            <svg class="icon link-row__arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+          </a>
+          <a class="link-row" href="https://www.youtube.com/@astitva-h7p" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg>
+            <span class="link-row__name">YouTube</span>
+            <span class="link-row__handle">@astitva-h7p</span>
+            <svg class="icon link-row__arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+          </a>
+          <a class="link-row" href="https://www.linkedin.com/in/harshita-mishra-22b2a3337/" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+            <span class="link-row__name">LinkedIn</span>
+            <span class="link-row__handle">harshita-mishra</span>
+            <svg class="icon link-row__arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+          </a>
+          <a class="link-row" href="https://x.com/septharshita0" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+            <span class="link-row__name">X</span>
+            <span class="link-row__handle">@septharshita0</span>
+            <svg class="icon link-row__arrow" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+          </a>
+        </div>
 
-        // Parallax effect for hero section
-        $(window).scroll(function() {
-            const scrolled = $(window).scrollTop();
-            $('.hero').css('transform', 'translateY(' + (scrolled * 0.5) + 'px)');
-            $('.hero-content').css('transform', 'translateY(' + (scrolled * -0.2) + 'px)');
-        });
-    </script>
+        <div class="signature">
+          <img src="harshita-mishra.jpg" alt="" loading="lazy" decoding="async" width="108" height="108">
+          <div>
+            <b>Harshita Mishra</b>
+            <span>Usually replies within a day</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="form reveal" id="contactForm" novalidate>
+        <div class="field">
+          <label for="cf-name">Your name</label>
+          <input type="text" id="cf-name" name="name" autocomplete="name" placeholder="Your full name" required>
+          <p class="field__error">Please tell me your name.</p>
+        </div>
+        <div class="field">
+          <label for="cf-email">Email address</label>
+          <input type="email" id="cf-email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          <p class="field__error">Please enter a valid email address.</p>
+        </div>
+        <div class="field">
+          <label for="cf-subject">Subject</label>
+          <input type="text" id="cf-subject" name="subject" placeholder="Tutoring enquiry" required>
+          <p class="field__error">Please add a subject.</p>
+        </div>
+        <div class="field">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" placeholder="Tell me a little about what you need…" required></textarea>
+          <p class="field__error">Please write a short message.</p>
+        </div>
+        <button class="btn btn--primary" type="submit">
+          <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg> Send message
+        </button>
+        <p class="form__note">This opens your email app with the message ready to send.</p>
+        <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="newsletter reveal" style="margin-top:clamp(40px,5vw,64px)">
+      <h3>Join the reading list</h3>
+      <p>Occasional notes on new writing, upcoming workshops and community events.</p>
+      <form id="newsletterForm" novalidate>
+        <label class="sr-only" for="nl-email">Email address</label>
+        <input type="email" id="nl-email" placeholder="you@example.com" autocomplete="email" required>
+        <button class="btn btn--primary" type="submit">
+          <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Subscribe
+        </button>
+      </form>
+      <p class="form__status" id="nlStatus" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <nav class="footer__links" aria-label="Footer">
+      <a href="#top">Home</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#works">Works</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#community">Community</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="footer__social">
+      <a data-brand="instagram" href="https://www.instagram.com/septharshita" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>
+      </a>
+      <a data-brand="youtube" href="https://www.youtube.com/@astitva-h7p" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+        <svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg>
+      </a>
+      <a data-brand="linkedin" href="https://www.linkedin.com/in/harshita-mishra-22b2a3337/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+      </a>
+      <a data-brand="x" href="https://x.com/septharshita0" target="_blank" rel="noopener noreferrer" aria-label="X">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </a>
+      <a data-brand="email" href="mailto:harshitam966@gmail.com" aria-label="Email">
+        <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+      </a>
+    </div>
+
+    <p class="footer__copy">
+      &copy; <span id="year">2026</span> Harshita Mishra. All rights reserved.<br>
+      Designed and written with care.
+    </p>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scrollTop" type="button" aria-label="Back to top">
+  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+</button>
+
+<script>
+(function () {
+  'use strict';
+
+  var $  = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- 1. Theme ---------- */
+  (function theme() {
+    var toggle = $('#themeToggle');
+    var meta   = $('meta[name="theme-color"]');
+    var COLOR  = { light: '#FBF7F1', dark: '#12100E' };
+
+    function apply(next) {
+      document.documentElement.setAttribute('data-theme', next);
+      if (meta) meta.setAttribute('content', COLOR[next]);
+      try { localStorage.setItem('hm-theme', next); } catch (e) {}
+    }
+    apply(document.documentElement.getAttribute('data-theme') || 'light');
+
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        apply(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+    }
+  })();
+
+  /* ---------- 2. Header + back-to-top, driven by sentinels (no scroll listeners) ---------- */
+  (function sentinels() {
+    var header    = $('#header');
+    var scrollTop = $('#scrollTop');
+
+    function sentinel(top) {
+      var el = document.createElement('div');
+      el.setAttribute('aria-hidden', 'true');
+      el.style.cssText = 'position:absolute;top:' + top + 'px;left:0;width:1px;height:1px;pointer-events:none';
+      document.body.appendChild(el);
+      return el;
+    }
+
+    new IntersectionObserver(function (entries) {
+      header.setAttribute('data-scrolled', String(!entries[0].isIntersecting));
+    }).observe(sentinel(90));
+
+    new IntersectionObserver(function (entries) {
+      scrollTop.classList.toggle('is-visible', !entries[0].isIntersecting);
+    }).observe(sentinel(560));
+
+    scrollTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    });
+  })();
+
+  /* ---------- 3. Mobile menu ---------- */
+  (function menu() {
+    var toggle = $('#navToggle');
+    var panel  = $('#menu');
+    if (!toggle || !panel) return;
+
+    function set(open) {
+      panel.setAttribute('data-menu', open ? 'open' : 'closed');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('data-open', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+
+    toggle.addEventListener('click', function () {
+      set(panel.getAttribute('data-menu') !== 'open');
+    });
+
+    $$('a', panel).forEach(function (a) {
+      a.addEventListener('click', function () { set(false); });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && panel.getAttribute('data-menu') === 'open') {
+        set(false);
+        toggle.focus();
+      }
+    });
+
+    // Never leave the panel open when the layout switches to the desktop nav.
+    window.matchMedia('(min-width: 900px)').addEventListener('change', function (e) {
+      if (e.matches) set(false);
+    });
+  })();
+
+  /* ---------- 4. Scroll spy ---------- */
+  (function spy() {
+    var sections = $$('main section[id]');
+    var links    = $$('.nav__link, .menu__link');
+    if (!sections.length) return;
+
+    var byId = {};
+    links.forEach(function (l) {
+      var id = l.getAttribute('href').slice(1);
+      (byId[id] = byId[id] || []).push(l);
+    });
+
+    var visible = new Set();
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) visible.add(en.target.id);
+        else visible.delete(en.target.id);
+      });
+      var current = sections.map(function (s) { return s.id; })
+                            .filter(function (id) { return visible.has(id); })[0];
+      links.forEach(function (l) { l.removeAttribute('aria-current'); });
+      if (current && byId[current]) {
+        byId[current].forEach(function (l) { l.setAttribute('aria-current', 'true'); });
+      }
+    }, { rootMargin: '-30% 0px -55% 0px', threshold: 0 });
+
+    sections.forEach(function (s) { io.observe(s); });
+  })();
+
+  /* ---------- 5. Reveal on scroll (staggered within a grid) ---------- */
+  (function reveal() {
+    var items = $$('.reveal');
+    if (!items.length) return;
+
+    if (reduceMotion.matches || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('is-in'); });
+      return;
+    }
+
+    // Stagger siblings so grids cascade instead of popping in as one block.
+    items.forEach(function (el) {
+      var sibs = Array.prototype.filter.call(el.parentNode.children, function (n) {
+        return n.classList && n.classList.contains('reveal');
+      });
+      var i = sibs.indexOf(el);
+      if (i > 0) el.style.transitionDelay = Math.min(i * 60, 300) + 'ms';
+    });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-in');
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+
+    items.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* ---------- 6. Count-up statistics ---------- */
+  (function counters() {
+    var nums = $$('[data-count]');
+    if (!nums.length) return;
+
+    function render(el, value) {
+      el.textContent = Math.round(value).toLocaleString('en-IN') + (el.dataset.suffix || '');
+    }
+
+    if (reduceMotion.matches || !('IntersectionObserver' in window)) {
+      nums.forEach(function (el) { render(el, +el.dataset.count); });
+      return;
+    }
+
+    function run(el) {
+      var target = +el.dataset.count;
+      var start  = null;
+      var dur    = 1500;
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        render(el, target * eased);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        run(en.target);
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.4 });
+
+    nums.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* ---------- 7. Role rotator ---------- */
+  (function roles() {
+    var el = $('#roleRotator');
+    if (!el || reduceMotion.matches) return;
+
+    var list = ['Educator', 'Author', 'Community Builder', 'Mentor', 'Storyteller'];
+    var i = 0;
+
+    setInterval(function () {
+      el.setAttribute('data-out', 'true');
+      setTimeout(function () {
+        i = (i + 1) % list.length;
+        el.textContent = list[i];
+        el.setAttribute('data-out', 'false');
+      }, 340);
+    }, 2900);
+  })();
+
+  /* ---------- 8. Timeline accordion ---------- */
+  (function timeline() {
+    $$('.tl-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        var item = card.closest('.tl-item');
+        var open = item.classList.toggle('is-active');
+        card.setAttribute('aria-expanded', String(open));
+      });
+    });
+  })();
+
+  /* ---------- 9. Testimonial carousel ---------- */
+  (function carousel() {
+    var track = $('#carousel');
+    var dots  = $('#carouselDots');
+    if (!track || !dots) return;
+
+    var cards = $$('.quote-card', track);
+    var auto  = null;
+    var stopped = false;
+
+    cards.forEach(function (_, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Go to testimonial ' + (i + 1));
+      b.addEventListener('click', function () { stop(); go(i); });
+      dots.appendChild(b);
+    });
+
+    function step() {
+      // Gap included: distance between the start of one card and the next.
+      return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+    }
+
+    function index() {
+      return Math.round(track.scrollLeft / step());
+    }
+
+    function go(i) {
+      var max = cards.length - 1;
+      var n = i < 0 ? max : (i > max ? 0 : i);
+      track.scrollTo({ left: n * step(), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    }
+
+    function sync() {
+      var active = Math.max(0, Math.min(index(), cards.length - 1));
+      $$('button', dots).forEach(function (b, i) {
+        if (i === active) b.setAttribute('aria-current', 'true');
+        else b.removeAttribute('aria-current');
+      });
+    }
+
+    var ticking = false;
+    track.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { sync(); ticking = false; });
+    }, { passive: true });
+
+    $$('[data-carousel]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        stop();
+        go(index() + (btn.dataset.carousel === 'next' ? 1 : -1));
+      });
+    });
+
+    function start() {
+      if (stopped || reduceMotion.matches || auto) return;
+      auto = setInterval(function () { go(index() + 1); }, 6000);
+    }
+    function pause() { clearInterval(auto); auto = null; }
+    function stop()  { stopped = true; pause(); }
+
+    ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function (ev) {
+      track.addEventListener(ev, stop, { passive: true, once: true });
+    });
+    track.addEventListener('mouseenter', pause);
+    track.addEventListener('mouseleave', start);
+    track.addEventListener('focusin', pause);
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) pause(); else start();
+    });
+
+    sync();
+    start();
+  })();
+
+  /* ---------- 10. Contact form -> composes an email ---------- */
+  (function contact() {
+    var form   = $('#contactForm');
+    var status = $('#formStatus');
+    if (!form) return;
+
+    var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    function validate(input) {
+      var field = input.closest('.field');
+      var ok = input.type === 'email'
+        ? EMAIL.test(input.value.trim())
+        : input.value.trim().length > 0;
+      field.setAttribute('data-invalid', String(!ok));
+      input.setAttribute('aria-invalid', String(!ok));
+      return ok;
+    }
+
+    $$('input, textarea', form).forEach(function (input) {
+      input.addEventListener('blur', function () {
+        if (input.value.trim()) validate(input);
+      });
+      input.addEventListener('input', function () {
+        if (input.closest('.field').getAttribute('data-invalid') === 'true') validate(input);
+      });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var inputs = $$('input, textarea', form);
+      var valid = inputs.map(validate).every(Boolean);
+
+      if (!valid) {
+        status.textContent = 'Please fix the highlighted fields.';
+        var first = $('.field[data-invalid="true"] input, .field[data-invalid="true"] textarea', form);
+        if (first) first.focus();
+        return;
+      }
+
+      var name    = $('#cf-name').value.trim();
+      var email   = $('#cf-email').value.trim();
+      var subject = $('#cf-subject').value.trim();
+      var message = $('#cf-message').value.trim();
+      var body    = message + '\n\n—\n' + name + '\n' + email;
+
+      window.location.href = 'mailto:harshitam966@gmail.com'
+        + '?subject=' + encodeURIComponent(subject)
+        + '&body=' + encodeURIComponent(body);
+
+      status.textContent = 'Opening your email app…';
+    });
+  })();
+
+  /* ---------- 11. Reading list ---------- */
+  (function newsletter() {
+    var form   = $('#newsletterForm');
+    var status = $('#nlStatus');
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = $('#nl-email');
+      var value = input.value.trim();
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+        status.textContent = 'That email address does not look right.';
+        input.focus();
+        return;
+      }
+
+      window.location.href = 'mailto:harshitam966@gmail.com'
+        + '?subject=' + encodeURIComponent('Add me to the reading list')
+        + '&body=' + encodeURIComponent('Please add ' + value + ' to your reading list.');
+
+      status.textContent = 'Opening your email app…';
+      form.reset();
+    });
+  })();
+
+  /* ---------- 12. Odds and ends ---------- */
+  $('#year').textContent = new Date().getFullYear();
+
+})();
+</script>
 </body>
 </html>
