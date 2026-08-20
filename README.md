@@ -1,4 +1,4 @@
-# Harshita Mishra — Portfolio
+# Harshita Mishra - Portfolio
 
 A single-file portfolio site for an author, educator and literary community builder.
 No build step, no dependencies, no framework. Open `index.html` and it runs.
@@ -6,7 +6,7 @@ No build step, no dependencies, no framework. Open `index.html` and it runs.
 ## Files
 
 ```
-index.html            # the entire site — markup, styles, scripts
+index.html            # the entire site - markup, styles, scripts
 harshita-mishra.jpg   # profile photo (hero portrait + contact signature)
 README.md
 ```
@@ -17,7 +17,7 @@ Open `index.html` in any modern browser. That is the whole setup.
 
 To deploy, upload both `index.html` and `harshita-mishra.jpg` to any static host
 (GitHub Pages, Netlify, Vercel, or plain shared hosting). Keep them in the same
-folder — the image is referenced by a relative path.
+folder - the image is referenced by a relative path.
 
 ## How it is built
 
@@ -56,9 +56,9 @@ such as Formspree, Netlify Forms or Web3Forms.
 
 ## Customising
 
-- **Colours** — edit the `--accent`, `--bg` and text tokens in `:root` and
+- **Colours** - edit the `--accent`, `--bg` and text tokens in `:root` and
   `[data-theme="dark"]`. Everything else follows automatically.
-- **Photo** — replace `harshita-mishra.jpg`. If the crop sits oddly, adjust
+- **Photo** - replace `harshita-mishra.jpg`. If the crop sits oddly, adjust
   `object-position` on `.portrait__frame img`.
-- **Rotating hero roles** — edit the `list` array in the role rotator script.
-- **Content** — all copy lives in the markup; there are no content arrays to sync.
+- **Rotating hero roles** - edit the `list` array in the role rotator script.
+- **Content** - all copy lives in the markup; there are no content arrays to sync.
